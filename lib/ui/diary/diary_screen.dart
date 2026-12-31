@@ -24,7 +24,7 @@ class DiaryScreen extends StatelessWidget {
       for (final r in d.races)
         if (!r.day.isAfter(context.today)) (r.day, RaceTile(r, key: ValueKey(r.id))),
     ]..sort((a, b) => b.$1.compareTo(a.$1));
-    final months = {for (final r in rows) r.$1.month}.toList();
+    final months = {for (final r in rows) Day(r.$1.year, r.$1.month, 1)}.toList();
     return Scaffold(
       appBar: AppBar(title: Text(l.diary)),
       body: ListView.builder(
@@ -38,8 +38,8 @@ class DiaryScreen extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SectionTitle(capital(fmtMonth(m, context.lang))),
-              Panel(children: [for (final r in rows) if (r.$1.month == m) r.$2]),
+              SectionTitle(capital(fmtMonth(m.month, context.lang))),
+              Panel(children: [for (final r in rows) if (Day(r.$1.year, r.$1.month, 1) == m) r.$2]),
             ],
           );
         },
