@@ -215,7 +215,7 @@ class L10nEn extends L10n {
 
   @override
   String reqJobStart(String company) {
-    return 'When do you start at $company?';
+    return 'Have you started at $company?';
   }
 
   @override
@@ -402,6 +402,18 @@ class L10nEn extends L10n {
 
   @override
   String get defended => 'I have defended it';
+
+  @override
+  String get planDefence => 'Set the date';
+
+  @override
+  String get notDefendedBody => 'The defence date and grade are deleted.';
+
+  @override
+  String get tcc1Ends => 'TCC1 ends';
+
+  @override
+  String get tcc2Starts => 'TCC2 starts';
 
   @override
   String get defenceDay => 'Defence day';
@@ -615,7 +627,8 @@ class L10nEn extends L10n {
   String get setPages => 'Set pages';
 
   @override
-  String get pagesError => 'Pages read cannot exceed the total.';
+  String get pagesError =>
+      'Enter the total pages. Pages read cannot exceed it.';
 
   @override
   String get lessPage => 'One page less';
@@ -958,7 +971,7 @@ class L10nEn extends L10n {
 
   @override
   String get notifHelpBody =>
-      'Some phones stop apps to save battery. In your phone settings, open Apps, Meu 2027, Battery and choose Unrestricted.';
+      'Some phones stop apps to save battery. In your phone settings, open Apps, Meu 2027, Battery and choose Unrestricted. If they are blocked, open Apps, Meu 2027, Notifications and allow them.';
 
   @override
   String get morningTime => 'Events and deadlines';

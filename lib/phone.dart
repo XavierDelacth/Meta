@@ -63,9 +63,16 @@ class Phone implements Device {
     } catch (_) {
       // The answer below is what counts.
     }
-    final allowed = await notificationsAllowed();
-    if (allowed) await reminders.sync(store.data);
-    return allowed;
+    if (await notificationsAllowed()) {
+      await reminders.sync(store.data);
+      return true;
+    }
+    try {
+      await gateway.openSettings();
+    } catch (_) {
+      // The help text on the page explains the way by hand.
+    }
+    return false;
   }
 
   @override

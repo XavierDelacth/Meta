@@ -32,7 +32,7 @@ class DiaryTile extends StatelessWidget {
       subtitle: details.join(', '),
       leading: Icon(diaryIcon(e.type), color: context.colors.track),
       trailing: e.photo == null ? null : PhotoView(e.photo!, height: 48, width: 48, radius: 10),
-      onTap: () => openForm(context, DiaryForm(e.type, entry: e)),
+      onTap: () => openForm(context, DiaryForm(e.type, entry: e), saved: true),
     );
   }
 }

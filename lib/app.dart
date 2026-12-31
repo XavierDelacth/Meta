@@ -144,13 +144,14 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         if (!popped) setState(() => _tab = 0);
       },
       child: Scaffold(
-        body: switch (_tab) {
-          0 => HomeScreen(key: ValueKey(context.today)),
+        // Keyed by date, so a day that changed in the background shows.
+        body: KeyedSubtree(key: ValueKey(context.today), child: switch (_tab) {
+          0 => const HomeScreen(),
           1 => const GoalsScreen(),
           2 => const DiaryScreen(),
           3 => const WeekScreen(),
           _ => const MoreScreen(),
-        },
+        }),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
           onDestinationSelected: (i) => setState(() => _tab = i),

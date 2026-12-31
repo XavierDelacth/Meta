@@ -66,7 +66,7 @@ class RaceTile extends StatelessWidget {
       title: r.name,
       subtitle: [
         fmtDay(r.day, lang),
-        l.kmValue(fmtNumber(r.km, lang)),
+        l.kmValue(fmtNumber(r.km, lang, digits: 2)),
         if (r.place.isNotEmpty) r.place,
       ].join(', '),
       leading: Icon(Icons.directions_run, color: context.colors.track),
@@ -80,7 +80,7 @@ class RaceTile extends StatelessWidget {
                 fontWeight: counts ? FontWeight.w600 : null,
               ),
             ),
-      onTap: () => openForm(context, RaceForm(race: r)),
+      onTap: () => openForm(context, RaceForm(race: r), saved: true),
     );
   }
 }
@@ -106,7 +106,7 @@ class _RaceFormState extends State<RaceForm> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_ready) _km.text = fmtNumber(widget.race?.km ?? 5, context.lang);
+    if (!_ready) _km.text = fmtNumber(widget.race?.km ?? 5, context.lang, digits: 3);
     _ready = true;
   }
 
@@ -125,7 +125,7 @@ class _RaceFormState extends State<RaceForm> {
     final day = _day ?? context.today;
     final past = !day.isAfter(context.today);
     return FormBody(
-      title: l.addRace,
+      title: widget.race == null ? l.addRace : l.edit,
       onSave: () {
         final name = _name.text.trim();
         final km = parseDecimal(_km.text);

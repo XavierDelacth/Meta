@@ -84,7 +84,7 @@ class _InterviewRow extends StatelessWidget {
           trailing: i.rating == null
               ? null
               : Text(l.outOfTen('${i.rating}'), style: context.text.titleLarge),
-          onTap: () => openForm(context, InterviewForm(interview: i)),
+          onTap: () => openForm(context, InterviewForm(interview: i), saved: true),
         ),
         if (i.status == InterviewStatus.pending)
           Padding(
@@ -106,9 +106,10 @@ class _InterviewRow extends StatelessWidget {
                     onPressed: () => openForm(context, JobStartForm(i)),
                     child: Text(l.setStart, textAlign: TextAlign.center),
                   )
-                : Text(
-                    l.startedDay(fmtDay(i.startedOn!, context.lang)),
-                    style: context.text.titleSmall?.copyWith(color: context.colors.done),
+                : TextButton.icon(
+                    onPressed: () => openForm(context, JobStartForm(i)),
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    label: Text(l.startedDay(fmtDay(i.startedOn!, context.lang))),
                   ),
           ),
       ],

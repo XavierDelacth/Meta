@@ -53,6 +53,9 @@ class AndroidGateway implements NotificationGateway {
   Future<bool> isAllowed() async => await _android?.areNotificationsEnabled() ?? false;
 
   @override
+  Future<void> openSettings() async => _android?.openAppNotificationSettings();
+
+  @override
   Future<void> cancelAll() => _plugin.cancelAllPendingNotifications();
 
   @override

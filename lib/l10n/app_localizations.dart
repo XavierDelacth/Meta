@@ -289,7 +289,7 @@ abstract class L10n {
   /// No description provided for @paceMarker.
   ///
   /// In pt, this message translates to:
-  /// **'Onde devias ir hoje: {n}'**
+  /// **'Onde devias estar hoje: {n}'**
   String paceMarker(String n);
 
   /// No description provided for @today.
@@ -391,13 +391,13 @@ abstract class L10n {
   /// No description provided for @reqInterviewAnswer.
   ///
   /// In pt, this message translates to:
-  /// **'A {company} já respondeu?'**
+  /// **'Já tiveste resposta de {company}?'**
   String reqInterviewAnswer(String company);
 
   /// No description provided for @reqJobStart.
   ///
   /// In pt, this message translates to:
-  /// **'Quando começas na {company}?'**
+  /// **'Já começaste a trabalhar em {company}?'**
   String reqJobStart(String company);
 
   /// No description provided for @areaAcademic.
@@ -717,6 +717,30 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'Já defendi'**
   String get defended;
+
+  /// No description provided for @planDefence.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar a data'**
+  String get planDefence;
+
+  /// No description provided for @notDefendedBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'A data e a nota da defesa são apagadas.'**
+  String get notDefendedBody;
+
+  /// No description provided for @tcc1Ends.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fim do TCC1'**
+  String get tcc1Ends;
+
+  /// No description provided for @tcc2Starts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Início do TCC2'**
+  String get tcc2Starts;
 
   /// No description provided for @defenceDay.
   ///
@@ -1099,7 +1123,7 @@ abstract class L10n {
   /// No description provided for @pagesError.
   ///
   /// In pt, this message translates to:
-  /// **'As páginas lidas não podem passar do total.'**
+  /// **'Indica o total de páginas. As lidas não podem passar dele.'**
   String get pagesError;
 
   /// No description provided for @lessPage.
@@ -1405,7 +1429,7 @@ abstract class L10n {
   /// No description provided for @quality.
   ///
   /// In pt, this message translates to:
-  /// **'Quão boa é'**
+  /// **'Nota da peça'**
   String get quality;
 
   /// No description provided for @outOfTen.
@@ -1693,7 +1717,7 @@ abstract class L10n {
   /// No description provided for @notifHelpBody.
   ///
   /// In pt, this message translates to:
-  /// **'Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições.'**
+  /// **'Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições. Se estiverem bloqueadas, abre Aplicações, Meu 2027, Notificações e autoriza.'**
   String get notifHelpBody;
 
   /// No description provided for @morningTime.
@@ -1867,7 +1891,7 @@ abstract class L10n {
   /// No description provided for @nTodayTitle.
   ///
   /// In pt, this message translates to:
-  /// **'É hoje: {name}'**
+  /// **'Hoje: {name}'**
   String nTodayTitle(String name);
 
   /// No description provided for @nTodayBody.
@@ -1999,7 +2023,7 @@ abstract class L10n {
   /// No description provided for @nIvAnswerTitle.
   ///
   /// In pt, this message translates to:
-  /// **'A {name} já respondeu?'**
+  /// **'Já tiveste resposta de {name}?'**
   String nIvAnswerTitle(String name);
 
   /// No description provided for @nIvAnswerBody.

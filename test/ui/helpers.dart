@@ -64,6 +64,7 @@ class FakeDevice implements Device {
   bool linksWork = true;
   bool notifications = true;
   int tests = 0;
+  int asked = 0;
   File? picked;
   @override
   Future<bool> openLink(String url) async {
@@ -74,7 +75,10 @@ class FakeDevice implements Device {
   @override
   Future<bool> notificationsAllowed() async => notifications;
   @override
-  Future<bool> askNotifications() async => notifications = true;
+  Future<bool> askNotifications() async {
+    asked++;
+    return notifications = true;
+  }
   @override
   Future<void> testNotification(String title, String body) async => tests++;
   @override
@@ -103,6 +107,7 @@ Future<TestApp> pumpApp(
   String? lostFor,
   ValueNotifier<String?>? tapped,
   bool unreadable = false,
+  Day Function()? clock,
 }) async {
   await initializeDateFormatting();
   t.view.physicalSize = size * 3;
@@ -111,7 +116,7 @@ Future<TestApp> pumpApp(
   addTearDown(t.view.reset);
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
   final photos = MemoryPhotos()..target = lostFor;
-  final store = AppStore(json: MemoryJson(data ?? readyData()), photos: photos, today: () => today);
+  final store = AppStore(json: MemoryJson(data ?? readyData()), photos: photos, today: clock ?? () => today);
   await store.init();
   store.unreadable = unreadable;
   final app = TestApp(store, photos, FakeSource(lostFor == null ? null : File('lost.jpg')), FakeDevice());

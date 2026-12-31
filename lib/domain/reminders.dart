@@ -16,7 +16,7 @@ class Reminder {
   final ReminderText text;
   final String? goalId;
 
-  /// Race or company name, exactly as typed.
+  /// Race or company name, exactly as typed. Shown instead of the goal's.
   final String? name;
 }
 
@@ -55,6 +55,7 @@ List<Reminder> buildReminders(AppData d, DateTime now) {
           add(day, ReminderKind.grade, text, evening: evening, goalId: g.id);
         });
       case GoalKind.thesis:
+        dated(d.thesis.phase1End, ReminderKind.datedGoal, goalId: g.id, name: 'TCC1');
         final defence = d.thesis.defence;
         if (defence != null && d.thesis.grade == null) {
           dated(defence, ReminderKind.datedGoal, goalId: g.id);
@@ -99,7 +100,7 @@ List<Reminder> buildReminders(AppData d, DateTime now) {
     }
   }
   for (final r in d.races.where((r) => r.photo == null)) {
-    dated(r.day, ReminderKind.race, name: r.name);
+    dated(r.day, ReminderKind.race, goalId: 'monthly_race', name: r.name);
   }
 
   for (final i in d.interviews.where((i) => i.status == InterviewStatus.pending)) {

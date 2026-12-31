@@ -7,6 +7,9 @@ abstract class NotificationGateway {
   Future<void> init(void Function(String payload) onTap);
   Future<bool> requestPermission();
   Future<bool> isAllowed();
+
+  /// The phone's own page, for when Android no longer asks.
+  Future<void> openSettings();
   Future<void> cancelAll();
   Future<void> schedule(int id, DateTime at, String title, String body, String payload);
   Future<void> showTest(String title, String body);

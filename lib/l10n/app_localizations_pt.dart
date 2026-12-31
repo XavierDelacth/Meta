@@ -136,7 +136,7 @@ class L10nPt extends L10n {
 
   @override
   String paceMarker(String n) {
-    return 'Onde devias ir hoje: $n';
+    return 'Onde devias estar hoje: $n';
   }
 
   @override
@@ -211,12 +211,12 @@ class L10nPt extends L10n {
 
   @override
   String reqInterviewAnswer(String company) {
-    return 'A $company já respondeu?';
+    return 'Já tiveste resposta de $company?';
   }
 
   @override
   String reqJobStart(String company) {
-    return 'Quando começas na $company?';
+    return 'Já começaste a trabalhar em $company?';
   }
 
   @override
@@ -402,6 +402,18 @@ class L10nPt extends L10n {
 
   @override
   String get defended => 'Já defendi';
+
+  @override
+  String get planDefence => 'Marcar a data';
+
+  @override
+  String get notDefendedBody => 'A data e a nota da defesa são apagadas.';
+
+  @override
+  String get tcc1Ends => 'Fim do TCC1';
+
+  @override
+  String get tcc2Starts => 'Início do TCC2';
 
   @override
   String get defenceDay => 'Dia da defesa';
@@ -615,7 +627,8 @@ class L10nPt extends L10n {
   String get setPages => 'Indicar páginas';
 
   @override
-  String get pagesError => 'As páginas lidas não podem passar do total.';
+  String get pagesError =>
+      'Indica o total de páginas. As lidas não podem passar dele.';
 
   @override
   String get lessPage => 'Menos uma página';
@@ -779,7 +792,7 @@ class L10nPt extends L10n {
   String get cOther => 'Outro';
 
   @override
-  String get quality => 'Quão boa é';
+  String get quality => 'Nota da peça';
 
   @override
   String outOfTen(String n) {
@@ -957,7 +970,7 @@ class L10nPt extends L10n {
 
   @override
   String get notifHelpBody =>
-      'Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições.';
+      'Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições. Se estiverem bloqueadas, abre Aplicações, Meu 2027, Notificações e autoriza.';
 
   @override
   String get morningTime => 'Eventos e prazos';
@@ -1058,7 +1071,7 @@ class L10nPt extends L10n {
 
   @override
   String nTodayTitle(String name) {
-    return 'É hoje: $name';
+    return 'Hoje: $name';
   }
 
   @override
@@ -1138,7 +1151,7 @@ class L10nPt extends L10n {
 
   @override
   String nIvAnswerTitle(String name) {
-    return 'A $name já respondeu?';
+    return 'Já tiveste resposta de $name?';
   }
 
   @override

@@ -13,6 +13,16 @@ import 'goal_page.dart';
 class ThesisPage extends StatelessWidget {
   const ThesisPage({super.key});
 
+  Future<void> _notDefended(BuildContext context) async {
+    final l = context.l;
+    final store = context.store;
+    if (!context.ensureOpen()) return;
+    if (store.data.thesis.grade == null ||
+        await confirm(context, title: l.notDefended, body: l.notDefendedBody, action: l.delete)) {
+      store.setNotDefended();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -47,7 +57,7 @@ class ThesisPage extends StatelessWidget {
                 quarter: q,
                 done: t.reviews.containsKey(q),
                 summary: t.reviews[q] == null ? null : l.averageOf(fmtNumber(t.reviews[q]!.average, lang)),
-                onOpen: () => openForm(context, ThesisReviewForm(q)),
+                onOpen: () => openForm(context, ThesisReviewForm(q), saved: t.reviews.containsKey(q)),
               ),
           ],
         ),
@@ -62,6 +72,9 @@ class ThesisPage extends StatelessWidget {
             style: context.text.headlineSmall,
           ),
           const SizedBox(height: 12),
+        ] else if (t.defence != null) ...[
+          Text('${l.defenceDay}: ${fmtDay(t.defence!, lang)}', style: context.text.titleLarge),
+          const SizedBox(height: 12),
         ],
         Wrap(
           spacing: 10,
@@ -69,10 +82,13 @@ class ThesisPage extends StatelessWidget {
           children: [
             if (missing.isEmpty)
               FilledButton(onPressed: () => openForm(context, const DefenceForm()), child: Text(l.defended)),
+            if (missing.isEmpty && t.grade == null)
+              OutlinedButton(
+                onPressed: () => openForm(context, const DefenceDayForm()),
+                child: Text(l.planDefence),
+              ),
             OutlinedButton.icon(
-              onPressed: () {
-                if (context.ensureOpen()) context.store.setNotDefended();
-              },
+              onPressed: () => _notDefended(context),
               icon: Icon(t.notDefended ? Icons.check : Icons.schedule),
               label: Text(l.notDefended),
             ),
@@ -232,7 +248,8 @@ class _DefenceFormState extends State<DefenceForm> {
 
   @override
   Widget build(BuildContext context) {
-    final day = _day ?? context.data.thesis.defence ?? context.today;
+    final planned = context.data.thesis.defence;
+    final day = _day ?? (planned == null || planned.isAfter(context.today) ? context.today : planned);
     return FormBody(
       title: context.l.defended,
       onSave: () {
@@ -249,6 +266,33 @@ class _DefenceFormState extends State<DefenceForm> {
           onChanged: (d) => setState(() => _day = d),
         ),
         TextInput(_grade, label: context.l.grade, decimal: true, helper: context.l.gradeHint),
+      ],
+    );
+  }
+}
+
+/// Plans the defence before there is a grade, so the app can remind of it.
+class DefenceDayForm extends StatefulWidget {
+  const DefenceDayForm({super.key});
+
+  @override
+  State<DefenceDayForm> createState() => _DefenceDayFormState();
+}
+
+class _DefenceDayFormState extends State<DefenceDayForm> {
+  Day? _day;
+
+  @override
+  Widget build(BuildContext context) {
+    final day = _day ?? context.data.thesis.defence ?? context.today;
+    return FormBody(
+      title: context.l.planDefence,
+      onSave: () {
+        context.store.setDefence(defence: day);
+        return null;
+      },
+      children: [
+        DayField(label: context.l.defenceDay, value: day, onChanged: (d) => setState(() => _day = d)),
       ],
     );
   }

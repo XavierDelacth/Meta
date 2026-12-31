@@ -9,9 +9,10 @@ import 'scope.dart';
 import 'themes.dart';
 import 'widgets.dart';
 
-/// Opens a form from the bottom, unless the year is closed.
-Future<void> openForm(BuildContext context, Widget form) async {
-  if (!context.ensureOpen()) return;
+/// Opens a form from the bottom. Once the year is closed only saved records
+/// ([saved]) open, to be read.
+Future<void> openForm(BuildContext context, Widget form, {bool saved = false}) async {
+  if (!saved && !context.ensureOpen()) return;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -74,7 +75,13 @@ class _FormBodyState extends State<FormBody> {
             children: [
               Text(widget.title, style: context.text.headlineSmall),
               const SizedBox(height: 18),
-              for (final c in widget.children) ...[c, const SizedBox(height: 16)],
+              IgnorePointer(
+                ignoring: context.store.readOnly,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final c in widget.children) ...[c, const SizedBox(height: 16)]],
+                ),
+              ),
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 14),
@@ -92,8 +99,11 @@ class _FormBodyState extends State<FormBody> {
                     ),
                   ),
                 ),
-              FilledButton(onPressed: _save, child: Text(context.l.save)),
-              if (widget.onDelete != null)
+              if (context.store.readOnly)
+                Text(context.l.yearClosed, style: context.text.bodySmall)
+              else
+                FilledButton(onPressed: _save, child: Text(context.l.save)),
+              if (widget.onDelete != null && !context.store.readOnly)
                 TextButton(
                   onPressed: _delete,
                   style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
@@ -160,13 +170,14 @@ class DayField extends StatelessWidget {
 
   Future<void> _pick(BuildContext context) async {
     DateTime t(Day d) => DateTime(d.year, d.month, d.day);
-    final end = last.isBefore(first) ? first : last;
-    final initial = value.isBefore(first) ? first : (value.isAfter(end) ? end : value);
+    // Before 2027 starts, today is the only day that can be recorded.
+    final begin = last.isBefore(first) ? last : first;
+    final initial = value.isBefore(begin) ? begin : (value.isAfter(last) ? last : value);
     final picked = await showDatePicker(
       context: context,
       initialDate: t(initial),
-      firstDate: t(first),
-      lastDate: t(end),
+      firstDate: t(begin),
+      lastDate: t(last),
     );
     if (picked != null) onChanged(Day.fromDateTime(picked));
   }
@@ -346,7 +357,7 @@ class _PhotoFieldState extends State<PhotoField> {
           Stack(
             children: [
               PhotoView(photo),
-              Positioned(
+              if (!context.store.readOnly) Positioned(
                 top: 8,
                 right: 8,
                 child: IconButton.filled(

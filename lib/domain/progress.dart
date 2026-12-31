@@ -30,9 +30,11 @@ bool defenceUnlocked(AppData d) => d.goals
 ThesisPhase thesisPhase(AppData d, Day today) =>
     today.isBefore(d.thesis.phase2Start) ? ThesisPhase.tcc1 : ThesisPhase.tcc2;
 
-WeighIn? latestWeighIn(AppData d) => d.weighIns.isEmpty
-    ? null
-    : d.weighIns.reduce((a, b) => b.day.isBefore(a.day) ? a : b);
+/// The latest that still belongs to the goal's year.
+WeighIn? latestWeighIn(AppData d) {
+  final all = d.weighIns.where((w) => w.day.year <= 2027);
+  return all.isEmpty ? null : all.reduce((a, b) => b.day.isBefore(a.day) ? a : b);
+}
 
 bool raceCounts(Race r) => r.day.year == 2027 && r.km >= minRaceKm && r.photo != null;
 

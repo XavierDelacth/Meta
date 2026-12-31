@@ -13,7 +13,7 @@ String goalTitle(Goal g, String language) =>
 ({String title, String body}) reminderCopy(Reminder r, AppData d) {
   final lang = d.settings.language;
   final l = lookupL10n(Locale(lang));
-  final name = r.goalId == null ? (r.name ?? '') : goalTitle(d.goal(r.goalId!), lang);
+  final name = r.name ?? (r.goalId == null ? '' : goalTitle(d.goal(r.goalId!), lang));
   final at = Day.fromDateTime(r.at);
   // The event itself, not the day the reminder arrives.
   final event = switch (r.text) {
@@ -43,8 +43,8 @@ String goalTitle(Goal g, String language) =>
 
 /// A month before the 31st is the 30th, so the date cannot be derived from it.
 Day? _eventDay(Reminder r, AppData d) {
-  if (r.goalId == 'thesis') return d.thesis.defence;
-  if (r.goalId != null) return d.goal(r.goalId!).due;
+  if (r.goalId == 'thesis') return r.name == null ? d.thesis.defence : d.thesis.phase1End;
+  if (r.goalId != null && r.name == null) return d.goal(r.goalId!).due;
   final at = Day.fromDateTime(r.at);
   for (final race in d.races) {
     if (race.name == r.name && race.day.addMonths(-1) == at) return race.day;

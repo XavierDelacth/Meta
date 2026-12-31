@@ -73,11 +73,14 @@ List<PendingRequest> pendingRequests(AppData d, Day today) {
 }
 
 class DatedItem {
-  const DatedItem(this.day, {this.goalId, this.name});
+  const DatedItem(this.day, {this.goalId, this.name, this.phase});
 
   final Day day;
   final String? goalId;
   final String? name;
+
+  /// The end of TCC1 or the start of TCC2.
+  final ThesisPhase? phase;
 }
 
 /// Every date of the year, for the timeline.
@@ -85,6 +88,8 @@ List<DatedItem> yearDates(AppData d) => [
       for (final g in d.goals)
         if (g.due != null && g.kind != GoalKind.habit && g.kind != GoalKind.quarterly && g.kind != GoalKind.monthlyRace && g.kind != GoalKind.thesis)
           DatedItem(g.due!, goalId: g.id),
+      DatedItem(d.thesis.phase1End, goalId: 'thesis', phase: ThesisPhase.tcc1),
+      DatedItem(d.thesis.phase2Start, goalId: 'thesis', phase: ThesisPhase.tcc2),
       if (d.thesis.defence != null) DatedItem(d.thesis.defence!, goalId: 'thesis'),
       for (final e in d.exams.entries)
         if (e.value.resitDate != null) DatedItem(e.value.resitDate!, goalId: e.key),

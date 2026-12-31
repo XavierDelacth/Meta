@@ -119,8 +119,16 @@ class AppStore extends ChangeNotifier {
     _exam(
       goalId,
       switch (stage) {
+        // A corrected grade that still fails keeps what came after it.
+        ExamStage.exam when grade < passGrade && r.exam != null && r.exam! < passGrade => ExamRecord(
+            exam: grade, resitDate: r.resitDate, resit: r.resit, special: r.special, photos: r.photos),
         ExamStage.exam => ExamRecord(exam: grade, photos: r.photos),
-        ExamStage.resit => ExamRecord(exam: r.exam, resitDate: r.resitDate, resit: grade, photos: r.photos),
+        ExamStage.resit => ExamRecord(
+            exam: r.exam,
+            resitDate: r.resitDate,
+            resit: grade,
+            special: grade < passGrade ? r.special : null,
+            photos: r.photos),
         ExamStage.special => ExamRecord(
             exam: r.exam, resitDate: r.resitDate, resit: r.resit, special: grade, photos: r.photos),
         _ => throw ArgumentError('stage'),

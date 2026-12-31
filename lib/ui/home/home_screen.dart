@@ -247,7 +247,11 @@ class DatedRow extends StatelessWidget {
     final n = item.day.differenceInDays(context.today);
     final done = goal != null && goalFraction(context.data, goal) >= 1;
     return PanelRow(
-      title: goal == null ? item.name! : context.goalName(goal),
+      title: switch (item.phase) {
+        ThesisPhase.tcc1 => l.tcc1Ends,
+        ThesisPhase.tcc2 => l.tcc2Starts,
+        null => goal == null ? item.name! : context.goalName(goal),
+      },
       subtitle: !showDistance || n < 0
           ? null
           : n == 0

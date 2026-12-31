@@ -120,6 +120,9 @@ void main() {
     await tapText(t, 'Avalia o 1.º trimestre');
     await reveal(t, 'Semba');
     await reveal(t, '1 peça, nota média 8');
+    for (var i = 0; i < 4; i++) {
+      await tapOn(t, find.byType(Slider).at(i));
+    }
     await tapText(t, 'Guardar');
     expect(a.store.data.quarterScores.keys, {'communication', 'dance', 'say_no', 'dress'});
   });

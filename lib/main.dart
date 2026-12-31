@@ -56,8 +56,11 @@ Future<void> main() async {
   if (store.unreadable) return;
   if (firstUse) {
     await dir.create(recursive: true);
-    await phone.askNotifications();
-  } else {
-    await reminders.sync(store.data);
+    try {
+      await gateway.requestPermission();
+    } catch (_) {
+      // Settings offers it again.
+    }
   }
+  await reminders.sync(store.data);
 }

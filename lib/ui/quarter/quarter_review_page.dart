@@ -29,12 +29,13 @@ class _QuarterReviewPageState extends State<QuarterReviewPage> {
     if (!context.ensureOpen()) return;
     final store = context.store;
     for (final id in goalDiary.keys) {
-      store.setQuarterScore(id, widget.quarter, _value(id));
+      final v = _value(id);
+      if (v != null) store.setQuarterScore(id, widget.quarter, v);
     }
     context.snack(context.l.saved);
   }
 
-  int _value(String id) => _scores[id] ?? context.data.quarterScores[id]?[widget.quarter] ?? 50;
+  int? _value(String id) => _scores[id] ?? context.data.quarterScores[id]?[widget.quarter];
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +60,7 @@ class _QuarterReviewPageState extends State<QuarterReviewPage> {
                     value: _value(id),
                     max: 100,
                     divisions: 20,
+                    emptyLabel: _value(id) == null ? l.notReviewed : null,
                     onChanged: (v) => setState(() => _scores[id] = v!),
                   ),
                 ),
@@ -67,7 +69,7 @@ class _QuarterReviewPageState extends State<QuarterReviewPage> {
           ],
           const SizedBox(height: 20),
           FilledButton.icon(
-            onPressed: _save,
+            onPressed: goalDiary.keys.any((id) => _value(id) != null) ? _save : null,
             icon: Icon(saved ? Icons.check : Icons.save_outlined),
             label: Text(l.save),
           ),

@@ -84,7 +84,7 @@
     }
   },
   "paceOn": "No ritmo certo",
-  "paceMarker": "Onde devias ir hoje: {n}",
+  "paceMarker": "Onde devias estar hoje: {n}",
   "@paceMarker": {
     "placeholders": {
       "n": {
@@ -157,7 +157,7 @@
       }
     }
   },
-  "reqInterviewAnswer": "A {company} já respondeu?",
+  "reqInterviewAnswer": "Já tiveste resposta de {company}?",
   "@reqInterviewAnswer": {
     "placeholders": {
       "company": {
@@ -165,7 +165,7 @@
       }
     }
   },
-  "reqJobStart": "Quando começas na {company}?",
+  "reqJobStart": "Já começaste a trabalhar em {company}?",
   "@reqJobStart": {
     "placeholders": {
       "company": {
@@ -285,6 +285,10 @@
   },
   "notDefended": "Ainda não defendi o meu TCC",
   "defended": "Já defendi",
+  "planDefence": "Marcar a data",
+  "notDefendedBody": "A data e a nota da defesa são apagadas.",
+  "tcc1Ends": "Fim do TCC1",
+  "tcc2Starts": "Início do TCC2",
   "defenceDay": "Dia da defesa",
   "thesisReviewTitle": "TCC, {quarter}",
   "@thesisReviewTitle": {
@@ -424,7 +428,7 @@
   "pages": "Páginas lidas",
   "totalPages": "Total de páginas",
   "setPages": "Indicar páginas",
-  "pagesError": "As páginas lidas não podem passar do total.",
+  "pagesError": "Indica o total de páginas. As lidas não podem passar dele.",
   "lessPage": "Menos uma página",
   "morePage": "Mais uma página",
   "takePhoto": "Tirar foto",
@@ -503,7 +507,7 @@
   "cShoes": "Sapatos",
   "cJacket": "Casaco",
   "cOther": "Outro",
-  "quality": "Quão boa é",
+  "quality": "Nota da peça",
   "outOfTen": "{n}/10",
   "@outOfTen": {
     "placeholders": {
@@ -627,7 +631,7 @@
   "notifTestTitle": "As notificações funcionam",
   "notifTestBody": "É assim que o Meu 2027 te vai lembrar.",
   "notifHelpTitle": "Os avisos chegam atrasados?",
-  "notifHelpBody": "Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições.",
+  "notifHelpBody": "Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições. Se estiverem bloqueadas, abre Aplicações, Meu 2027, Notificações e autoriza.",
   "morningTime": "Eventos e prazos",
   "eveningTime": "Relatórios e avaliações",
   "kDated": "Eventos, filmes e prazos",
@@ -684,7 +688,7 @@
       }
     }
   },
-  "nTodayTitle": "É hoje: {name}",
+  "nTodayTitle": "Hoje: {name}",
   "@nTodayTitle": {
     "placeholders": {
       "name": {
@@ -755,7 +759,7 @@
     }
   },
   "nIvTodayBody": "Depois regista como correu.",
-  "nIvAnswerTitle": "A {name} já respondeu?",
+  "nIvAnswerTitle": "Já tiveste resposta de {name}?",
   "@nIvAnswerTitle": {
     "placeholders": {
       "name": {

@@ -48,7 +48,7 @@ class EnglishPage extends StatelessWidget {
                 quarter: q,
                 done: d.englishReviews.containsKey(q),
                 summary: names[d.englishReviews[q]?.level],
-                onOpen: () => openForm(context, EnglishReviewForm(q)),
+                onOpen: () => openForm(context, EnglishReviewForm(q), saved: d.englishReviews.containsKey(q)),
               ),
           ],
         ),

@@ -20,6 +20,8 @@ class FakeGateway implements NotificationGateway {
   @override
   Future<bool> isAllowed() async => allowed;
   @override
+  Future<void> openSettings() async {}
+  @override
   Future<void> cancelAll() async => scheduled.clear();
   @override
   Future<void> schedule(int id, DateTime at, String title, String body, String payload) async {

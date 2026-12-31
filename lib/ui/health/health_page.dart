@@ -60,7 +60,7 @@ class _HealthPageState extends State<HealthPage> {
         else
           Panel(
             children: [
-              if (d.weighIns.isNotEmpty) _Summary(month: today.year == 2027 ? today.month : 12),
+              if (latestWeighIn(d) != null) _Summary(month: today.year == 2027 ? today.month : 12),
               Padding(padding: const EdgeInsets.fromLTRB(16, 14, 12, 16), child: WeightChart(d)),
             ],
           ),
@@ -93,7 +93,7 @@ class _HealthPageState extends State<HealthPage> {
                 title: fmtDay(w.day, lang),
                 subtitle: w.reason,
                 trailing: Text(l.kg(fmtNumber(w.kg, lang)), style: context.text.titleLarge),
-                onTap: () => openForm(context, WeighInForm(weighIn: w)),
+                onTap: () => openForm(context, WeighInForm(weighIn: w), saved: true),
               ),
           ],
         ),

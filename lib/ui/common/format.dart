@@ -19,7 +19,7 @@ String fmtPercent(double v, String lang, {int digits = 1}) =>
     '${fmtNumber(v, lang, digits: digits)}%';
 
 String fmtDay(Day d, String lang) => _date(d, 'd MMM', lang);
-String fmtDayLong(Day d, String lang) => _date(d, 'EEEE, d MMMM', lang);
+String fmtDayLong(Day d, String lang) => _date(d, lang == 'pt' ? "EEEE, d 'de' MMMM" : 'EEEE, d MMMM', lang);
 String fmtWeekday(Day d, String lang) => _date(d, 'EEE', lang);
 
 String fmtMonth(int month, String lang) => _date(Day(2027, month, 1), 'MMMM', lang);

@@ -22,7 +22,7 @@ class _StartWeightFormState extends State<StartWeightForm> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final kg = context.data.startKg;
-    if (!_ready && kg != null) _kg.text = fmtNumber(kg, context.lang);
+    if (!_ready && kg != null) _kg.text = fmtNumber(kg, context.lang, digits: 3);
     _ready = true;
   }
 
@@ -66,7 +66,7 @@ class _WeighInFormState extends State<WeighInForm> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (!_ready && widget.weighIn != null) _kg.text = fmtNumber(widget.weighIn!.kg, context.lang);
+    if (!_ready && widget.weighIn != null) _kg.text = fmtNumber(widget.weighIn!.kg, context.lang, digits: 3);
     _ready = true;
   }
 
