@@ -1540,6 +1540,54 @@ abstract class L10n {
   /// **'Nome da prova'**
   String get raceName;
 
+  /// No description provided for @achievements.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conquistas'**
+  String get achievements;
+
+  /// No description provided for @achievementsIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Guarda aqui o que conseguiste e não estava nas metas. Não muda a percentagem do ano.'**
+  String get achievementsIntro;
+
+  /// No description provided for @addAchievement.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar conquista'**
+  String get addAchievement;
+
+  /// No description provided for @noAchievements.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não tens conquistas. Adiciona a primeira, mesmo que pareça pequena.'**
+  String get noAchievements;
+
+  /// No description provided for @achievementName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome da conquista'**
+  String get achievementName;
+
+  /// No description provided for @achievementDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descrição'**
+  String get achievementDescription;
+
+  /// No description provided for @achievementNameError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve o nome da conquista.'**
+  String get achievementNameError;
+
+  /// No description provided for @achievementPhotoError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adiciona uma foto da conquista.'**
+  String get achievementPhotoError;
+
   /// No description provided for @raceNameError.
   ///
   /// In pt, this message translates to:

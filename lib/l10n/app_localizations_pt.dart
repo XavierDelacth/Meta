@@ -861,6 +861,32 @@ class L10nPt extends L10n {
   String get raceName => 'Nome da prova';
 
   @override
+  String get achievements => 'Conquistas';
+
+  @override
+  String get achievementsIntro =>
+      'Guarda aqui o que conseguiste e não estava nas metas. Não muda a percentagem do ano.';
+
+  @override
+  String get addAchievement => 'Adicionar conquista';
+
+  @override
+  String get noAchievements =>
+      'Ainda não tens conquistas. Adiciona a primeira, mesmo que pareça pequena.';
+
+  @override
+  String get achievementName => 'Nome da conquista';
+
+  @override
+  String get achievementDescription => 'Descrição';
+
+  @override
+  String get achievementNameError => 'Escreve o nome da conquista.';
+
+  @override
+  String get achievementPhotoError => 'Adiciona uma foto da conquista.';
+
+  @override
   String get raceNameError => 'Escreve o nome da prova.';
 
   @override

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/models.dart';
 import '../../domain/requests.dart';
+import '../achievements/achievements_page.dart';
 import '../diary/diary_forms.dart';
 import '../english/english_page.dart';
 import '../events/event_page.dart';
@@ -76,6 +77,11 @@ Future<bool> openPhotoTarget(BuildContext context, String target, String photo) 
       await openForm(context, DiaryForm(DiaryType.values.byName(id), photo: photo));
     case 'race':
       await openForm(context, RaceForm(race: d.races.where((r) => r.id == id).firstOrNull, photo: photo));
+    case 'achievement':
+      await openForm(
+        context,
+        AchievementForm(achievement: d.achievements.where((a) => a.id == id).firstOrNull, photo: photo),
+      );
     default:
       return false;
   }

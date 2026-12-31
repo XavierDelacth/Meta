@@ -131,6 +131,10 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 - O mês conta com uma prova de 5 km ou mais e uma foto. **[proposta]**
 - Se a meio do mês ainda não houver prova registada ou agendada, a app avisa uma vez. **[proposta]**
 
+### Conquistas
+- Secção em Mais para o que foi conseguido fora das metas. Não dá pontos nem gera avisos.
+- Nome, dia (até hoje) e foto são obrigatórios; local e descrição são opcionais. Ficam das mais recentes para as mais antigas e podem ser editadas ou apagadas.
+
 ### Restantes
 
 | Meta | Progresso |

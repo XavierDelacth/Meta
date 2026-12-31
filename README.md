@@ -20,6 +20,7 @@ Funciona sem conta e sem internet. Tudo o que registas fica no telemóvel.
 - **Avisa antes das datas.** Há notificações um mês antes, 15 dias antes e no próprio dia.
 - **Guarda um diário livre.** Ginásio, dança, inglês, corridas e o que mais quiseres. Um dia vazio não tira pontos.
 - **Desenha a evolução.** Gráficos do peso, dos dias de ginásio, do tempo de cardio e dos exercícios mais feitos.
+- **Guarda conquistas.** Uma secção com foto, dia e história para o que conseguiste fora das metas.
 - **Junta provas.** Podes guardar fotos de eventos, corridas, cadeiras feitas e certificados.
 - **Adapta-se a ti.** Português ou inglês, cinco cores, modo claro e escuro, e pesos editáveis.
 

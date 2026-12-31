@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
 import 'state/app_store.dart';
+import 'ui/achievements/achievements_page.dart';
 import 'ui/balance/balance_page.dart';
 import 'ui/common/navigation.dart';
 import 'ui/common/scope.dart';
@@ -183,6 +184,7 @@ class MoreScreen extends StatelessWidget {
             children: [
               for (final (icon, title, page) in [
                 (Icons.calendar_month_outlined, l.timeline, const TimelinePage()),
+                (Icons.military_tech_outlined, l.achievements, const AchievementsPage()),
                 (Icons.bar_chart, l.charts, const ChartsPage()),
                 (Icons.emoji_events_outlined, l.balance, const BalancePage()),
                 (Icons.settings_outlined, l.settings, const SettingsPage()),

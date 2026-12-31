@@ -73,6 +73,9 @@ AppData fullData() {
     races: [
       const Race(id: 'r', name: 'BAI', day: d, place: 'Marginal', km: 5, photo: 'r.jpg'),
     ],
+    achievements: [
+      const Achievement(id: 'a', name: 'Carta', day: d, photo: 'q.jpg', place: 'Viana', description: 'À primeira'),
+    ],
     percents: {'excel': 40},
     books: {'book1': const BookProgress(read: 10, total: 300)},
     completions: {'angotic': const Completion(day: d, photo: 'z.jpg')},

@@ -277,6 +277,15 @@ class AppStore extends ChangeNotifier {
   void deleteRace(String id) =>
       _record(_data.copyWith(races: [..._data.races]..removeWhere((x) => x.id == id)));
 
+  void saveAchievement(Achievement a) {
+    _past(a.day);
+    _check(a.name.trim().isNotEmpty, 'name');
+    _record(_data.copyWith(achievements: _put(_data.achievements, a, (x) => x.id == a.id)));
+  }
+
+  void deleteAchievement(String id) =>
+      _record(_data.copyWith(achievements: [..._data.achievements]..removeWhere((x) => x.id == id)));
+
   void setPercent(String goalId, int percent) {
     _check(percent >= 0 && percent <= 100, 'percent');
     _record(_data.copyWith(percents: {..._data.percents, goalId: percent}));

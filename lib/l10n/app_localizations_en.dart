@@ -861,6 +861,32 @@ class L10nEn extends L10n {
   String get raceName => 'Race name';
 
   @override
+  String get achievements => 'Achievements';
+
+  @override
+  String get achievementsIntro =>
+      'Keep what you achieved outside your goals. It does not change the percentage of the year.';
+
+  @override
+  String get addAchievement => 'Add achievement';
+
+  @override
+  String get noAchievements =>
+      'No achievements yet. Add the first one, even if it seems small.';
+
+  @override
+  String get achievementName => 'Achievement name';
+
+  @override
+  String get achievementDescription => 'Description';
+
+  @override
+  String get achievementNameError => 'Enter the achievement name.';
+
+  @override
+  String get achievementPhotoError => 'Add a photo of the achievement.';
+
+  @override
   String get raceNameError => 'Enter the race name.';
 
   @override

@@ -465,6 +465,43 @@ class Race {
       {'id': id, 'name': name, 'day': day.iso, 'place': place, 'km': km, 'photo': photo};
 }
 
+/// Something worth keeping that was not one of the year's goals. Gives no points.
+class Achievement {
+  const Achievement({
+    required this.id,
+    required this.name,
+    required this.day,
+    required this.photo,
+    this.place = '',
+    this.description = '',
+  });
+
+  factory Achievement.fromJson(Json j) => Achievement(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        day: _day(j['day'])!,
+        photo: j['photo'] as String,
+        place: j['place'] as String,
+        description: j['description'] as String,
+      );
+
+  final String id;
+  final String name;
+  final Day day;
+  final String photo;
+  final String place;
+  final String description;
+
+  Json toJson() => {
+        'id': id,
+        'name': name,
+        'day': day.iso,
+        'photo': photo,
+        'place': place,
+        'description': description,
+      };
+}
+
 class BookProgress {
   const BookProgress({required this.read, required this.total});
 
@@ -590,6 +627,7 @@ class AppData {
     this.englishReviews = const {},
     this.interviews = const [],
     this.races = const [],
+    this.achievements = const [],
     this.percents = const {},
     this.books = const {},
     this.completions = const {},
@@ -623,6 +661,8 @@ class AppData {
         englishReviews: _intMap(j['englishReviews'], (v) => EnglishReview.fromJson(_obj(v))),
         interviews: _list(j['interviews'], Interview.fromJson),
         races: _list(j['races'], Race.fromJson),
+        // Came later, so older data does not have it.
+        achievements: _list(j['achievements'] ?? const [], Achievement.fromJson),
         percents: _map(j['percents'], (v) => v as int),
         books: _map(j['books'], (v) => BookProgress.fromJson(_obj(v))),
         completions: _map(j['completions'], (v) => Completion.fromJson(_obj(v))),
@@ -655,6 +695,7 @@ class AppData {
   final Map<int, EnglishReview> englishReviews;
   final List<Interview> interviews;
   final List<Race> races;
+  final List<Achievement> achievements;
   final Map<String, int> percents;
   final Map<String, BookProgress> books;
   final Map<String, Completion> completions;
@@ -669,6 +710,7 @@ class AppData {
         for (final e in exams.values) ...e.photos,
         for (final e in diary) ?e.photo,
         for (final r in races) ?r.photo,
+        for (final a in achievements) a.photo,
         for (final c in completions.values) c.photo,
         for (final g in goals) ?g.customImage,
       };
@@ -686,6 +728,7 @@ class AppData {
     Map<int, EnglishReview>? englishReviews,
     List<Interview>? interviews,
     List<Race>? races,
+    List<Achievement>? achievements,
     Map<String, int>? percents,
     Map<String, BookProgress>? books,
     Map<String, Completion>? completions,
@@ -706,6 +749,7 @@ class AppData {
         englishReviews: englishReviews ?? this.englishReviews,
         interviews: interviews ?? this.interviews,
         races: races ?? this.races,
+        achievements: achievements ?? this.achievements,
         percents: percents ?? this.percents,
         books: books ?? this.books,
         completions: completions ?? this.completions,
@@ -735,6 +779,7 @@ class AppData {
         },
         'interviews': [for (final i in interviews) i.toJson()],
         'races': [for (final r in races) r.toJson()],
+        'achievements': [for (final a in achievements) a.toJson()],
         'percents': percents,
         'books': {for (final e in books.entries) e.key: e.value.toJson()},
         'completions': {for (final e in completions.entries) e.key: e.value.toJson()},
