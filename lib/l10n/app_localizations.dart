@@ -1210,6 +1210,66 @@ abstract class L10n {
   /// **'Quando fores chamado, regista aqui a empresa e como correu.'**
   String get noInterviews;
 
+  /// No description provided for @newCourse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comecei outro curso'**
+  String get newCourse;
+
+  /// No description provided for @courseName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do curso'**
+  String get courseName;
+
+  /// No description provided for @courseLink.
+  ///
+  /// In pt, this message translates to:
+  /// **'Link do curso'**
+  String get courseLink;
+
+  /// No description provided for @courseNameError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve o nome do curso.'**
+  String get courseNameError;
+
+  /// No description provided for @linkError.
+  ///
+  /// In pt, this message translates to:
+  /// **'O link não parece certo. Copia-o do navegador.'**
+  String get linkError;
+
+  /// No description provided for @newCourseHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entra como extra e não mexe nos teus 100%. Se quiseres que conte, dá-lhe um peso em Definições, Pesos das metas.'**
+  String get newCourseHelp;
+
+  /// No description provided for @extraGoal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extra, não conta para os 100%'**
+  String get extraGoal;
+
+  /// No description provided for @certificate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto do certificado'**
+  String get certificate;
+
+  /// No description provided for @deleteCourse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar curso'**
+  String get deleteCourse;
+
+  /// No description provided for @deleteCourseWeight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Primeiro passa o peso deste curso para 0% em Pesos das metas.'**
+  String get deleteCourseWeight;
+
   /// No description provided for @openCourse.
   ///
   /// In pt, this message translates to:

@@ -68,6 +68,9 @@ Future<bool> openPhotoTarget(BuildContext context, String target, String photo) 
     case 'exam' when (d.exams[id]?.photos.length ?? 2) < 2:
       context.store.addExamPhoto(id, photo);
       await openGoal(context, id);
+    case 'certificate' when d.goals.any((g) => g.id == id):
+      context.store.complete(id, context.today, photo);
+      await openGoal(context, id);
     case 'diary' when DiaryType.values.any((t) => t.name == id):
       await openForm(context, DiaryForm(DiaryType.values.byName(id), photo: photo));
     case 'race':

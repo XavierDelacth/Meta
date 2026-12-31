@@ -303,6 +303,39 @@ class AppStore extends ChangeNotifier {
     _set(_data.copyWith(goals: [for (final x in _data.goals) x.id == g.id ? g : x]));
   }
 
+  /// Starts without weight, so the other goals still total 100%.
+  void addCourse({required String name, String? url, required Day start, required Day due}) {
+    _check(name.trim().isNotEmpty, 'name');
+    _record(_data.copyWith(goals: [
+      ..._data.goals,
+      Goal(
+        id: '${Goal.addedPrefix}${newId()}',
+        area: Area.courses,
+        kind: GoalKind.percent,
+        titlePt: name,
+        titleEn: name,
+        weight: 0,
+        start: start,
+        due: due,
+        url: url,
+      ),
+    ]));
+  }
+
+  void deleteGoal(String id) {
+    final g = _data.goal(id);
+    if (!g.added || g.weight != 0) throw StateError('Goal cannot be deleted');
+    _record(_data.copyWith(
+      goals: [..._data.goals]..removeWhere((x) => x.id == id),
+      percents: {..._data.percents}..remove(id),
+      completions: {..._data.completions}..remove(id),
+      tasks: [
+        for (final t in _data.tasks)
+          t.goalId == id ? WeekTask(id: t.id, text: t.text, day: t.day, done: t.done) : t,
+      ],
+    ));
+  }
+
   void setWeights(Map<String, int> weights) {
     _open();
     final goals = [for (final g in _data.goals) g.copyWith(weight: weights[g.id])];

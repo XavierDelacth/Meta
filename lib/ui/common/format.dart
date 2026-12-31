@@ -32,6 +32,15 @@ String _date(Day d, String pattern, String lang) =>
 /// Starts a sentence or a heading.
 String capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
+/// Completes a typed web address. Empty stays empty; null means unusable.
+String? cleanLink(String input) {
+  final s = input.trim();
+  if (s.isEmpty) return '';
+  final uri = Uri.tryParse(s.contains('://') ? s : 'https://$s');
+  final web = uri != null && (uri.scheme == 'https' || uri.scheme == 'http');
+  return web && uri.host.contains('.') && !s.contains(' ') ? uri.toString() : null;
+}
+
 /// Accepts a decimal comma or point.
 double? parseDecimal(String input) {
   final s = input.trim().replaceAll(',', '.');

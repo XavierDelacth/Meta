@@ -134,7 +134,7 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 
 | Meta | Progresso |
 |---|---|
-| Cursos | Percentagem concluída, inserida pelo utilizador. O link do curso abre no navegador |
+| Cursos | Percentagem concluída, inserida pelo utilizador. O link do curso abre no navegador. "Comecei outro curso" junta um curso extra com peso 0, que pode receber peso depois. Aos 100% aceita a foto do certificado, opcional |
 | Livros | Páginas lidas ÷ total de páginas, com botões + e − ou número escrito |
 | Corrida de 5 km | Meses com pelo menos uma corrida com foto ÷ 12 |
 | Eventos, filmes, São Silvestre, presente | Feito com foto ou não feito |

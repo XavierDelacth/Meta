@@ -10,7 +10,7 @@ import '../common/scope.dart';
 import '../common/themes.dart';
 import '../common/widgets.dart';
 
-String pointsText(BuildContext context, Goal g) => context.l.ofWeight(
+String pointsText(BuildContext context, Goal g) => g.weight == 0 ? context.l.extraGoal : context.l.ofWeight(
       fmtNumber(goalPoints(context.data, g), context.lang, digits: 2),
       fmtPercent(g.weight / 100, context.lang, digits: 2),
     );
@@ -79,6 +79,7 @@ class GoalForm extends StatefulWidget {
 
 class _GoalFormState extends State<GoalForm> {
   final _name = TextEditingController();
+  late final _url = TextEditingController(text: widget.goal.url);
   late var _start = widget.goal.start;
   late var _due = widget.goal.due;
   bool _ready = false;
@@ -93,6 +94,7 @@ class _GoalFormState extends State<GoalForm> {
   @override
   void dispose() {
     _name.dispose();
+    _url.dispose();
     super.dispose();
   }
 
@@ -106,7 +108,9 @@ class _GoalFormState extends State<GoalForm> {
       title: l.edit,
       onSave: () {
         final name = _name.text.trim();
-        var g = widget.goal;
+        final url = cleanLink(_url.text);
+        if (url == null) return l.linkError;
+        var g = widget.goal.copyWith(url: url);
         if (name.isNotEmpty && name != context.goalName(g)) g = g.copyWith(customTitle: name);
         final start = _start, due = _due;
         context.store.updateGoal(
@@ -116,6 +120,7 @@ class _GoalFormState extends State<GoalForm> {
       },
       children: [
         TextInput(_name, label: l.goalName),
+        if (widget.goal.kind == GoalKind.percent) TextInput(_url, label: l.optional(l.courseLink)),
         if (!fixed && _start != null)
           DayField(label: l.startDate, value: _start!, onChanged: (d) => setState(() => _start = d)),
         if (!fixed && _due != null)

@@ -4,12 +4,14 @@ import '../../domain/models.dart';
 import '../../domain/pace.dart';
 import '../../domain/progress.dart';
 import '../common/format.dart';
+import '../common/forms.dart';
 import '../common/labels.dart';
 import '../common/navigation.dart';
 import '../common/scope.dart';
 import '../common/themes.dart';
 import '../common/widgets.dart';
 import 'goal_page.dart';
+import 'study_pages.dart';
 
 class GoalsScreen extends StatelessWidget {
   const GoalsScreen({super.key});
@@ -45,6 +47,13 @@ class GoalsScreen extends StatelessWidget {
             Panel(
               children: [
                 for (final g in d.goals.where((g) => g.area == a)) _GoalRow(g),
+                if (a == Area.courses)
+                  PanelRow(
+                    title: context.l.newCourse,
+                    leading: Icon(Icons.add, color: context.colors.track),
+                    trailing: const SizedBox(),
+                    onTap: () => openForm(context, const NewCourseForm()),
+                  ),
               ],
             ),
           ],

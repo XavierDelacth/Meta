@@ -72,7 +72,12 @@ class Goal {
   final String? image;
   final String? customImage;
 
+  /// Added by the user, so it can also be deleted.
+  bool get added => id.startsWith(addedPrefix);
+  static const addedPrefix = 'course-';
+
   Goal copyWith({
+    String? url,
     String? customTitle,
     int? weight,
     Day? start,
@@ -89,7 +94,7 @@ class Goal {
         weight: weight ?? this.weight,
         start: start ?? this.start,
         due: due ?? this.due,
-        url: url,
+        url: url ?? this.url,
         image: image,
         customImage: customImage ?? this.customImage,
       );

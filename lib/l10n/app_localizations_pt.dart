@@ -682,6 +682,38 @@ class L10nPt extends L10n {
       'Quando fores chamado, regista aqui a empresa e como correu.';
 
   @override
+  String get newCourse => 'Comecei outro curso';
+
+  @override
+  String get courseName => 'Nome do curso';
+
+  @override
+  String get courseLink => 'Link do curso';
+
+  @override
+  String get courseNameError => 'Escreve o nome do curso.';
+
+  @override
+  String get linkError => 'O link não parece certo. Copia-o do navegador.';
+
+  @override
+  String get newCourseHelp =>
+      'Entra como extra e não mexe nos teus 100%. Se quiseres que conte, dá-lhe um peso em Definições, Pesos das metas.';
+
+  @override
+  String get extraGoal => 'Extra, não conta para os 100%';
+
+  @override
+  String get certificate => 'Foto do certificado';
+
+  @override
+  String get deleteCourse => 'Apagar curso';
+
+  @override
+  String get deleteCourseWeight =>
+      'Primeiro passa o peso deste curso para 0% em Pesos das metas.';
+
+  @override
   String get openCourse => 'Abrir o curso';
 
   @override

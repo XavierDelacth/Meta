@@ -681,6 +681,39 @@ class L10nEn extends L10n {
       'When you are called, record the company and how it went here.';
 
   @override
+  String get newCourse => 'I started another course';
+
+  @override
+  String get courseName => 'Course name';
+
+  @override
+  String get courseLink => 'Course link';
+
+  @override
+  String get courseNameError => 'Enter the course name.';
+
+  @override
+  String get linkError =>
+      'The link does not look right. Copy it from the browser.';
+
+  @override
+  String get newCourseHelp =>
+      'It is added as an extra and leaves your 100% alone. To make it count, give it a weight in Settings, Goal weights.';
+
+  @override
+  String get extraGoal => 'Extra, not part of the 100%';
+
+  @override
+  String get certificate => 'Certificate photo';
+
+  @override
+  String get deleteCourse => 'Delete course';
+
+  @override
+  String get deleteCourseWeight =>
+      'First set this course to 0% in Goal weights.';
+
+  @override
   String get openCourse => 'Open the course';
 
   @override
