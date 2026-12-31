@@ -304,22 +304,34 @@ class AppStore extends ChangeNotifier {
   }
 
   /// Starts without weight, so the other goals still total 100%.
-  void addCourse({required String name, String? url, required Day start, required Day due}) {
+  void addCourse({required String name, String? url, required Day start, required Day due}) =>
+      _add('course', Area.courses, GoalKind.percent, name, start, due, url: url);
+
+  void addBook({required String name, int pages = 0, required Day start, required Day due}) =>
+      _add('book', Area.books, GoalKind.book, name, start, due, pages: pages);
+
+  void _add(String prefix, Area area, GoalKind kind, String name, Day start, Day due,
+      {String? url, int pages = 0}) {
     _check(name.trim().isNotEmpty, 'name');
-    _record(_data.copyWith(goals: [
-      ..._data.goals,
-      Goal(
-        id: '${Goal.addedPrefix}${newId()}',
-        area: Area.courses,
-        kind: GoalKind.percent,
-        titlePt: name,
-        titleEn: name,
-        weight: 0,
-        start: start,
-        due: due,
-        url: url,
-      ),
-    ]));
+    _check(pages >= 0, 'pages');
+    final id = '$prefix-${newId()}';
+    _record(_data.copyWith(
+      goals: [
+        ..._data.goals,
+        Goal(
+          id: id,
+          area: area,
+          kind: kind,
+          titlePt: name,
+          titleEn: name,
+          weight: 0,
+          start: start,
+          due: due,
+          url: url,
+        ),
+      ],
+      books: pages == 0 ? null : {..._data.books, id: BookProgress(read: 0, total: pages)},
+    ));
   }
 
   void deleteGoal(String id) {
@@ -328,6 +340,7 @@ class AppStore extends ChangeNotifier {
     _record(_data.copyWith(
       goals: [..._data.goals]..removeWhere((x) => x.id == id),
       percents: {..._data.percents}..remove(id),
+      books: {..._data.books}..remove(id),
       completions: {..._data.completions}..remove(id),
       tasks: [
         for (final t in _data.tasks)

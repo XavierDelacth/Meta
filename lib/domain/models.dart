@@ -73,8 +73,7 @@ class Goal {
   final String? customImage;
 
   /// Added by the user, so it can also be deleted.
-  bool get added => id.startsWith(addedPrefix);
-  static const addedPrefix = 'course-';
+  bool get added => id.startsWith('course-') || id.startsWith('book-');
 
   Goal copyWith({
     String? url,

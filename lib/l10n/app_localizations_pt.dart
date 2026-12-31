@@ -682,6 +682,25 @@ class L10nPt extends L10n {
       'Quando fores chamado, regista aqui a empresa e como correu.';
 
   @override
+  String get newBook => 'Comecei outro livro';
+
+  @override
+  String get bookName => 'Nome do livro';
+
+  @override
+  String get bookNameError => 'Escreve o nome do livro.';
+
+  @override
+  String get bookPhoto => 'Foto do livro';
+
+  @override
+  String get deleteBook => 'Apagar livro';
+
+  @override
+  String get deleteBookWeight =>
+      'Primeiro passa o peso deste livro para 0% em Pesos das metas.';
+
+  @override
   String get newCourse => 'Comecei outro curso';
 
   @override

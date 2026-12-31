@@ -21,17 +21,6 @@ class PercentPage extends StatefulWidget {
 class _PercentPageState extends State<PercentPage> {
   double? _moving;
 
-  Future<void> _delete() async {
-    final l = context.l;
-    final store = context.store;
-    if (!context.ensureOpen()) return;
-    if (store.data.goal(widget.id).weight > 0) return context.snack(l.deleteCourseWeight);
-    if (!await confirm(context, title: l.deleteCourse, body: l.deleteBody, action: l.delete)) return;
-    if (!mounted) return;
-    Navigator.pop(context);
-    store.deleteGoal(widget.id);
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -39,7 +28,6 @@ class _PercentPageState extends State<PercentPage> {
     if (!context.data.goals.any((g) => g.id == widget.id)) return const Scaffold();
     final goal = context.data.goal(widget.id);
     final url = goal.url ?? '';
-    final certificate = context.data.completions[widget.id]?.photo;
     final value = _moving ?? (context.data.percents[widget.id] ?? 0).toDouble();
     return GoalPage(
       id: widget.id,
@@ -69,49 +57,94 @@ class _PercentPageState extends State<PercentPage> {
             label: Text(l.openCourse),
           ),
         ],
-        if (certificate != null || value >= 100) ...[
-          const SizedBox(height: 22),
-          PhotoField(
-            key: ValueKey(certificate),
-            photo: certificate,
-            label: l.optional(l.certificate),
-            target: 'certificate:${widget.id}',
-            confirmRemoval: true,
-            onChanged: (p) => p == null
-                ? context.store.reopen(widget.id)
-                : context.store.complete(widget.id, context.today, p),
-          ),
-        ],
-        if (goal.added) ...[
-          const SizedBox(height: 22),
-          TextButton(
-            onPressed: _delete,
-            style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
-            child: Text(l.deleteCourse),
-          ),
-        ],
+        _FinishPhoto(widget.id, label: l.certificate, finished: value >= 100),
+        if (goal.added) _DeleteExtra(goal),
       ],
     );
   }
 }
 
-class NewCourseForm extends StatefulWidget {
-  const NewCourseForm({super.key});
+/// An optional keepsake once a course or book is finished.
+class _FinishPhoto extends StatelessWidget {
+  const _FinishPhoto(this.id, {required this.label, required this.finished});
+
+  final String id;
+  final String label;
+  final bool finished;
 
   @override
-  State<NewCourseForm> createState() => _NewCourseFormState();
+  Widget build(BuildContext context) {
+    final photo = context.data.completions[id]?.photo;
+    if (photo == null && !finished) return const SizedBox();
+    return Padding(
+      padding: const EdgeInsets.only(top: 22),
+      child: PhotoField(
+        key: ValueKey(photo),
+        photo: photo,
+        label: context.l.optional(label),
+        target: 'certificate:$id',
+        confirmRemoval: true,
+        onChanged: (p) =>
+            p == null ? context.store.reopen(id) : context.store.complete(id, context.today, p),
+      ),
+    );
+  }
 }
 
-class _NewCourseFormState extends State<NewCourseForm> {
+class _DeleteExtra extends StatelessWidget {
+  const _DeleteExtra(this.goal);
+
+  final Goal goal;
+
+  Future<void> _delete(BuildContext context, String title) async {
+    final l = context.l;
+    final store = context.store;
+    if (!context.ensureOpen()) return;
+    if (goal.weight > 0) {
+      return context.snack(goal.kind == GoalKind.book ? l.deleteBookWeight : l.deleteCourseWeight);
+    }
+    if (!await confirm(context, title: title, body: l.deleteBody, action: l.delete)) return;
+    if (!context.mounted) return;
+    Navigator.pop(context);
+    store.deleteGoal(goal.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final title = goal.kind == GoalKind.book ? context.l.deleteBook : context.l.deleteCourse;
+    return Padding(
+      padding: const EdgeInsets.only(top: 22),
+      child: TextButton(
+        onPressed: () => _delete(context, title),
+        style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+        child: Text(title),
+      ),
+    );
+  }
+}
+
+/// Adds a course or a book beyond the ones promised for the year.
+class NewExtraForm extends StatefulWidget {
+  const NewExtraForm({super.key, required this.book});
+
+  final bool book;
+
+  @override
+  State<NewExtraForm> createState() => _NewExtraFormState();
+}
+
+class _NewExtraFormState extends State<NewExtraForm> {
   final _name = TextEditingController();
-  final _url = TextEditingController();
+
+  /// The course's link or the book's pages.
+  final _detail = TextEditingController();
   Day? _start;
   Day _due = const Day(2027, 12, 31);
 
   @override
   void dispose() {
     _name.dispose();
-    _url.dispose();
+    _detail.dispose();
     super.dispose();
   }
 
@@ -121,18 +154,23 @@ class _NewCourseFormState extends State<NewCourseForm> {
     const first = Day(2027, 1, 1);
     final start = _start ?? (context.today.isBefore(first) ? first : context.today);
     return FormBody(
-      title: l.newCourse,
+      title: widget.book ? l.newBook : l.newCourse,
       onSave: () {
         final name = _name.text.trim();
-        final url = cleanLink(_url.text);
-        if (name.isEmpty) return l.courseNameError;
+        final due = _due.isBefore(start) ? start : _due;
+        if (name.isEmpty) return widget.book ? l.bookNameError : l.courseNameError;
+        if (widget.book) {
+          context.store.addBook(name: name, pages: int.tryParse(_detail.text) ?? 0, start: start, due: due);
+          return null;
+        }
+        final url = cleanLink(_detail.text);
         if (url == null) return l.linkError;
-        context.store.addCourse(name: name, url: url, start: start, due: _due.isBefore(start) ? start : _due);
+        context.store.addCourse(name: name, url: url, start: start, due: due);
         return null;
       },
       children: [
-        TextInput(_name, label: l.courseName),
-        TextInput(_url, label: l.optional(l.courseLink)),
+        TextInput(_name, label: widget.book ? l.bookName : l.courseName),
+        TextInput(_detail, label: l.optional(widget.book ? l.totalPages : l.courseLink), integer: widget.book),
         DayField(label: l.startDate, value: start, onChanged: (d) => setState(() => _start = d)),
         DayField(label: l.dueDate, value: _due, onChanged: (d) => setState(() => _due = d)),
         Text(l.newCourseHelp, style: context.text.bodySmall),
@@ -149,6 +187,9 @@ class BookPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l;
+    // Just deleted: the page is on its way out.
+    if (!context.data.goals.any((g) => g.id == id)) return const Scaffold();
+    final goal = context.data.goal(id);
     final b = context.data.books[id];
     void step(int n) {
       if (context.ensureOpen()) {
@@ -186,6 +227,8 @@ class BookPage extends StatelessWidget {
           const SizedBox(height: 18),
         ],
         FilledButton(onPressed: () => openForm(context, PagesForm(id)), child: Text(l.setPages)),
+        _FinishPhoto(id, label: l.bookPhoto, finished: b != null && b.total > 0 && b.read >= b.total),
+        if (goal.added) _DeleteExtra(goal),
       ],
     );
   }

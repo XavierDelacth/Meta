@@ -681,6 +681,24 @@ class L10nEn extends L10n {
       'When you are called, record the company and how it went here.';
 
   @override
+  String get newBook => 'I started another book';
+
+  @override
+  String get bookName => 'Book name';
+
+  @override
+  String get bookNameError => 'Enter the book name.';
+
+  @override
+  String get bookPhoto => 'Book photo';
+
+  @override
+  String get deleteBook => 'Delete book';
+
+  @override
+  String get deleteBookWeight => 'First set this book to 0% in Goal weights.';
+
+  @override
   String get newCourse => 'I started another course';
 
   @override

@@ -47,12 +47,12 @@ class GoalsScreen extends StatelessWidget {
             Panel(
               children: [
                 for (final g in d.goals.where((g) => g.area == a)) _GoalRow(g),
-                if (a == Area.courses)
+                if (a == Area.courses || a == Area.books)
                   PanelRow(
-                    title: context.l.newCourse,
+                    title: a == Area.books ? context.l.newBook : context.l.newCourse,
                     leading: Icon(Icons.add, color: context.colors.track),
                     trailing: const SizedBox(),
-                    onTap: () => openForm(context, const NewCourseForm()),
+                    onTap: () => openForm(context, NewExtraForm(book: a == Area.books)),
                   ),
               ],
             ),

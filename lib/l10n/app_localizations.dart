@@ -1210,6 +1210,42 @@ abstract class L10n {
   /// **'Quando fores chamado, regista aqui a empresa e como correu.'**
   String get noInterviews;
 
+  /// No description provided for @newBook.
+  ///
+  /// In pt, this message translates to:
+  /// **'Comecei outro livro'**
+  String get newBook;
+
+  /// No description provided for @bookName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do livro'**
+  String get bookName;
+
+  /// No description provided for @bookNameError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve o nome do livro.'**
+  String get bookNameError;
+
+  /// No description provided for @bookPhoto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto do livro'**
+  String get bookPhoto;
+
+  /// No description provided for @deleteBook.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar livro'**
+  String get deleteBook;
+
+  /// No description provided for @deleteBookWeight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Primeiro passa o peso deste livro para 0% em Pesos das metas.'**
+  String get deleteBookWeight;
+
   /// No description provided for @newCourse.
   ///
   /// In pt, this message translates to:
