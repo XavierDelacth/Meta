@@ -656,6 +656,30 @@ class L10nEn extends L10n {
   String get companyError => 'Enter the company name.';
 
   @override
+  String get sectorBanking => 'Banking';
+
+  @override
+  String get sectorAudit => 'Audit';
+
+  @override
+  String get sectorTelecom => 'Telecoms';
+
+  @override
+  String get sectorOil => 'Oil and gas';
+
+  @override
+  String get sectorMining => 'Mining';
+
+  @override
+  String get sectorOther => 'Other sector';
+
+  @override
+  String get sectorOwn => 'Which sector?';
+
+  @override
+  String get sectorError => 'Write the sector.';
+
+  @override
   String get sector => 'Sector';
 
   @override

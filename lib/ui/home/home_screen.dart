@@ -263,7 +263,7 @@ class DatedRow extends StatelessWidget {
       trailing: done
           ? Icon(Icons.check_circle, color: context.colors.done)
           : goal?.image != null
-              ? FilmImage(goal!.id, height: 58, width: 42)
+              ? CoverImage(goal!.id, height: 56, width: 56)
               : null,
       onTap: () => openDated(context, item),
     );

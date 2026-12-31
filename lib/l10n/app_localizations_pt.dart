@@ -657,6 +657,30 @@ class L10nPt extends L10n {
   String get companyError => 'Escreve o nome da empresa.';
 
   @override
+  String get sectorBanking => 'Bancários';
+
+  @override
+  String get sectorAudit => 'Auditoria';
+
+  @override
+  String get sectorTelecom => 'Telecomunicações';
+
+  @override
+  String get sectorOil => 'Petrolífera';
+
+  @override
+  String get sectorMining => 'Minérios';
+
+  @override
+  String get sectorOther => 'Outro setor';
+
+  @override
+  String get sectorOwn => 'Qual é o setor?';
+
+  @override
+  String get sectorError => 'Escreve o setor.';
+
+  @override
   String get sector => 'Setor';
 
   @override

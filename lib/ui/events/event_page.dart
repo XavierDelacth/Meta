@@ -57,7 +57,7 @@ class _EventPageState extends State<EventPage> {
     final done = context.data.completions[widget.id];
     return GoalPage(
       id: widget.id,
-      top: g.image == null ? null : _Poster(widget.id),
+      top: g.image == null ? null : _Cover(widget.id),
       children: [
         if (g.due != null)
           Row(
@@ -107,21 +107,21 @@ class _EventPageState extends State<EventPage> {
   }
 }
 
-class _Poster extends StatelessWidget {
-  const _Poster(this.id);
+class _Cover extends StatelessWidget {
+  const _Cover(this.id);
 
   final String id;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 18),
-        child: FilmImage(id, height: 240),
+        child: CoverImage(id, height: 240),
       );
 }
 
-/// The film's own picture, or the one chosen to replace it.
-class FilmImage extends StatelessWidget {
-  const FilmImage(this.id, {super.key, required this.height, this.width});
+/// The goal's own picture, or the one chosen to replace it.
+class CoverImage extends StatelessWidget {
+  const CoverImage(this.id, {super.key, required this.height, this.width});
 
   final String id;
   final double height;
@@ -139,7 +139,8 @@ class FilmImage extends StatelessWidget {
         width: width,
         child: Image.asset(
           g.image!,
-          fit: width == null ? BoxFit.contain : BoxFit.cover,
+          // A wide title on black: filling the space would cut its letters.
+          fit: width == null && id == 'avengers' ? BoxFit.contain : BoxFit.cover,
           semanticLabel: context.goalName(g),
         ),
       ),

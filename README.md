@@ -80,4 +80,4 @@ As metas iniciais estão em `lib/domain/seed.dart`. Muda-as aí para usares a ap
 
 ## Créditos
 
-O tipo de letra é o Barlow, com licença [SIL Open Font License](assets/fonts/OFL.txt). Os cartazes dos filmes pertencem aos respetivos estúdios.
+O tipo de letra é o Barlow, com licença [SIL Open Font License](assets/fonts/OFL.txt). As imagens dos filmes pertencem aos respetivos estúdios. As capas dos eventos pertencem aos seus autores e vêm do Ver Angola (Angotic e parque tecnológico da Huawei) e da página do GDG Luanda (DevFest).

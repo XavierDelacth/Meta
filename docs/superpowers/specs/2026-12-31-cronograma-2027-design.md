@@ -106,7 +106,7 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 - Indica-se o nível inicial; os níveis até B2 dividem os 8% em partes iguais. Os pontos mudam com o nível indicado em cada avaliação. **[proposta]**
 
 ### Emprego
-- **Fui chamado para uma entrevista:** regista a empresa, o setor, a data e, depois da entrevista, uma nota de 0 a 10 sobre como correu, com comentário opcional.
+- **Fui chamado para uma entrevista:** regista a empresa, o setor (Bancários, Auditoria, Telecomunicações, Petrolífera, Minérios ou outro escrito por ti), a data e, depois da entrevista, uma nota de 0 a 10 sobre como correu, com comentário opcional.
 - Cada entrevista tem um estado: **Pendente** (inicial), **Aceite** ou **Não aceite**.
 - Aceite: pede a data em **"Comecei no dia..."**, que pode ser preenchida mais tarde.
 - Não aceite: fica guardada no histórico como lembrança, com nota e comentário. Não gera avisos nem tira pontos.

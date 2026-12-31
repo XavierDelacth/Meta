@@ -35,6 +35,6 @@ const _goals = [
   Goal(id: 'angotic', area: Area.events, kind: GoalKind.photo, titlePt: 'Angotic', titleEn: 'Angotic', weight: 50, due: Day(2027, 6, 11)),
   Goal(id: 'dev_summit', area: Area.events, kind: GoalKind.photo, titlePt: 'Angola Developer Summit', titleEn: 'Angola Developer Summit', weight: 50, due: Day(2027, 12, 11)),
   Goal(id: 'devfest', area: Area.events, kind: GoalKind.photo, titlePt: 'DevFest Luanda', titleEn: 'DevFest Luanda', weight: 50, due: Day(2027, 12, 12)),
-  Goal(id: 'spiderman', area: Area.events, kind: GoalKind.photo, titlePt: 'Spider-Man: Beyond the Spider-Verse', titleEn: 'Spider-Man: Beyond the Spider-Verse', weight: 25, due: Day(2027, 6, 18), image: 'assets/images/filmes/spider_man_beyond.jpg'),
-  Goal(id: 'avengers', area: Area.events, kind: GoalKind.photo, titlePt: 'Avengers: Secret Wars', titleEn: 'Avengers: Secret Wars', weight: 25, due: Day(2027, 12, 17), image: 'assets/images/filmes/avengers_secret_wars.jpg'),
+  Goal(id: 'spiderman', area: Area.events, kind: GoalKind.photo, titlePt: 'Spider-Man: Beyond the Spider-Verse', titleEn: 'Spider-Man: Beyond the Spider-Verse', weight: 25, due: Day(2027, 6, 18)),
+  Goal(id: 'avengers', area: Area.events, kind: GoalKind.photo, titlePt: 'Avengers: Secret Wars', titleEn: 'Avengers: Secret Wars', weight: 25, due: Day(2027, 12, 17)),
 ];

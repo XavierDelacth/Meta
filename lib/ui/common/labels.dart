@@ -111,3 +111,13 @@ String duration(L10n l, int minutes) => [
       if (minutes >= 60) '${minutes ~/ 60} h',
       if (minutes < 60 || minutes % 60 > 0) l.minutesValue('${minutes % 60}'),
     ].join(' ');
+
+/// The user's own text is shown as it was written.
+String sectorName(L10n l, String sector) => switch (sector) {
+      'banking' => l.sectorBanking,
+      'audit' => l.sectorAudit,
+      'telecom' => l.sectorTelecom,
+      'oil' => l.sectorOil,
+      'mining' => l.sectorMining,
+      _ => sector,
+    };

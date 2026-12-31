@@ -1162,6 +1162,54 @@ abstract class L10n {
   /// **'Escreve o nome da empresa.'**
   String get companyError;
 
+  /// No description provided for @sectorBanking.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bancários'**
+  String get sectorBanking;
+
+  /// No description provided for @sectorAudit.
+  ///
+  /// In pt, this message translates to:
+  /// **'Auditoria'**
+  String get sectorAudit;
+
+  /// No description provided for @sectorTelecom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Telecomunicações'**
+  String get sectorTelecom;
+
+  /// No description provided for @sectorOil.
+  ///
+  /// In pt, this message translates to:
+  /// **'Petrolífera'**
+  String get sectorOil;
+
+  /// No description provided for @sectorMining.
+  ///
+  /// In pt, this message translates to:
+  /// **'Minérios'**
+  String get sectorMining;
+
+  /// No description provided for @sectorOther.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro setor'**
+  String get sectorOther;
+
+  /// No description provided for @sectorOwn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qual é o setor?'**
+  String get sectorOwn;
+
+  /// No description provided for @sectorError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve o setor.'**
+  String get sectorError;
+
   /// No description provided for @sector.
   ///
   /// In pt, this message translates to:

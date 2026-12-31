@@ -26,6 +26,14 @@ Map<int, T> _intMap<T>(Object? v, T Function(Object?) f) =>
     {for (final e in (v as Map).entries) int.parse(e.key as String): f(e.value)};
 Json _obj(Object? v) => (v as Map).cast<String, Object?>();
 
+const _covers = {
+  'angotic': 'assets/images/eventos/angotic.jpg',
+  'dev_summit': 'assets/images/eventos/dev_summit.jpg',
+  'devfest': 'assets/images/eventos/devfest.jpg',
+  'spiderman': 'assets/images/filmes/spider_man_beyond.jpg',
+  'avengers': 'assets/images/filmes/avengers_secret_wars.jpg',
+};
+
 class Goal {
   const Goal({
     required this.id,
@@ -38,7 +46,6 @@ class Goal {
     this.start,
     this.due,
     this.url,
-    this.image,
     this.customImage,
   });
 
@@ -53,7 +60,6 @@ class Goal {
         start: _day(j['start']),
         due: _day(j['due']),
         url: j['url'] as String?,
-        image: j['image'] as String?,
         customImage: j['customImage'] as String?,
       );
 
@@ -69,8 +75,13 @@ class Goal {
   final Day? start;
   final Day? due;
   final String? url;
-  final String? image;
+
+  /// Chosen by the user in place of [image].
   final String? customImage;
+
+  /// The cover that comes with the app. Never saved, so data from before a
+  /// goal had one shows it too.
+  String? get image => _covers[id];
 
   /// Added by the user, so it can also be deleted.
   bool get added => id.startsWith('course-') || id.startsWith('book-');
@@ -94,7 +105,6 @@ class Goal {
         start: start ?? this.start,
         due: due ?? this.due,
         url: url ?? this.url,
-        image: image,
         customImage: customImage ?? this.customImage,
       );
 
@@ -109,7 +119,6 @@ class Goal {
         'start': start?.iso,
         'due': due?.iso,
         'url': url,
-        'image': image,
         'customImage': customImage,
       };
 }
@@ -379,6 +388,8 @@ class EnglishReview {
   Json toJson() => {'level': level.name, 'using': using, 'how': how};
 }
 
+const sectorKeys = ['banking', 'audit', 'telecom', 'oil', 'mining'];
+
 class Interview {
   const Interview({
     required this.id,
@@ -404,6 +415,7 @@ class Interview {
 
   final String id;
   final String company;
+  /// One of [sectorKeys], or the user's own text.
   final String sector;
   final Day day;
   final int? rating;

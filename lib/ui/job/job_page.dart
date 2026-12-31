@@ -5,6 +5,7 @@ import '../../domain/day.dart';
 import '../../domain/models.dart';
 import '../common/format.dart';
 import '../common/forms.dart';
+import '../common/labels.dart';
 import '../common/scope.dart';
 import '../common/themes.dart';
 import '../common/widgets.dart';
@@ -78,7 +79,7 @@ class _InterviewRow extends StatelessWidget {
           title: i.company,
           subtitle: [
             fmtDay(i.day, context.lang),
-            if (i.sector.isNotEmpty) i.sector,
+            if (i.sector.isNotEmpty) sectorName(l, i.sector),
             if (i.comment.isNotEmpty) i.comment,
           ].join(', '),
           trailing: i.rating == null
@@ -127,8 +128,18 @@ class InterviewForm extends StatefulWidget {
 }
 
 class _InterviewFormState extends State<InterviewForm> {
+  static const _other = 'other';
+
   late final _company = TextEditingController(text: widget.interview?.company);
-  late final _sector = TextEditingController(text: widget.interview?.sector);
+  /// A key of [sectorKeys], [_other], or null when none is chosen.
+  late String? _sector = switch (widget.interview?.sector ?? '') {
+    '' => null,
+    final s when sectorKeys.contains(s) => s,
+    _ => _other,
+  };
+  late final _ownSector = TextEditingController(
+    text: sectorKeys.contains(widget.interview?.sector) ? null : widget.interview?.sector,
+  );
   late final _comment = TextEditingController(text: widget.interview?.comment);
   late Day? _day = widget.interview?.day;
   late int? _rating = widget.interview?.rating;
@@ -137,7 +148,7 @@ class _InterviewFormState extends State<InterviewForm> {
   @override
   void dispose() {
     _company.dispose();
-    _sector.dispose();
+    _ownSector.dispose();
     _comment.dispose();
     super.dispose();
   }
@@ -153,10 +164,12 @@ class _InterviewFormState extends State<InterviewForm> {
       onSave: () {
         final company = _company.text.trim();
         if (company.isEmpty) return l.companyError;
+        final sector = _sector == _other ? _ownSector.text.trim() : _sector ?? '';
+        if (_sector == _other && sector.isEmpty) return l.sectorError;
         store.saveInterview(Interview(
           id: old?.id ?? newId(),
           company: company,
-          sector: _sector.text.trim(),
+          sector: sector,
           day: day,
           rating: _rating,
           comment: _comment.text.trim(),
@@ -168,7 +181,13 @@ class _InterviewFormState extends State<InterviewForm> {
       onDelete: old == null ? null : () => store.deleteInterview(old.id),
       children: [
         TextInput(_company, label: l.company),
-        TextInput(_sector, label: l.optional(l.sector)),
+        ChoiceField(
+          label: l.optional(l.sector),
+          options: {for (final k in sectorKeys) k: sectorName(l, k), _other: l.sectorOther},
+          value: _sector,
+          onChanged: (k) => setState(() => _sector = k == _sector ? null : k),
+        ),
+        if (_sector == _other) TextInput(_ownSector, label: l.sectorOwn),
         DayField(label: l.interviewDay, value: day, onChanged: (d) => setState(() => _day = d)),
         ScoreField(
           label: l.howItWent,
