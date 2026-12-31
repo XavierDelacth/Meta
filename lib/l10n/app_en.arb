@@ -128,7 +128,7 @@
   "noWeights": "Record your weight to see your progress.",
   "gymToday": "I went to the gym today",
   "didCardio": "Did you do cardio?",
-  "gymDaysMonth": "Gym: {gym} days. Cardio: {cardio} days.",
+  "gymDaysMonth": "Gym days: {gym}. With cardio: {cardio}.",
   "gymWithCardio": "Gym with cardio",
   "gymNoCardio": "Gym without cardio",
   "noGym": "No gym",

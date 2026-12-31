@@ -487,7 +487,7 @@ class L10nEn extends L10n {
 
   @override
   String gymDaysMonth(String cardio, String gym) {
-    return 'Gym: $gym days. Cardio: $cardio days.';
+    return 'Gym days: $gym. With cardio: $cardio.';
   }
 
   @override

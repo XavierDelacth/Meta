@@ -344,7 +344,7 @@
   "noWeights": "Regista o teu peso para veres a evolução.",
   "gymToday": "Hoje fui ao ginásio",
   "didCardio": "Fizeste cardio?",
-  "gymDaysMonth": "Ginásio: {gym} dias. Cardio: {cardio} dias.",
+  "gymDaysMonth": "Dias de ginásio: {gym}. Com cardio: {cardio}.",
   "@gymDaysMonth": {
     "placeholders": {
       "cardio": {

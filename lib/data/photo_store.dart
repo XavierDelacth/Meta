@@ -23,6 +23,22 @@ class PhotoStore {
 
   File file(String name) => File(p.join(dir.path, p.basename(name)));
 
+  File get _target => File(p.join(dir.path, '.target'));
+
+  /// Notes which form is waiting for the camera.
+  Future<void> rememberTarget(String target) async {
+    await dir.create(recursive: true);
+    await _target.writeAsString(target, flush: true);
+  }
+
+  /// Returns the waiting form, once.
+  Future<String?> takeTarget() async {
+    if (!await _target.exists()) return null;
+    final t = await _target.readAsString();
+    await _target.delete();
+    return t;
+  }
+
   Future<void> delete(String name) async {
     final f = file(name);
     if (await f.exists()) await f.delete();

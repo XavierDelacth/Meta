@@ -865,7 +865,7 @@ abstract class L10n {
   /// No description provided for @gymDaysMonth.
   ///
   /// In pt, this message translates to:
-  /// **'Ginásio: {gym} dias. Cardio: {cardio} dias.'**
+  /// **'Dias de ginásio: {gym}. Com cardio: {cardio}.'**
   String gymDaysMonth(String cardio, String gym);
 
   /// No description provided for @gymWithCardio.

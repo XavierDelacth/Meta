@@ -21,6 +21,10 @@ class AppStore extends ChangeNotifier {
   AppData _data = seedData();
   Future<void> _pending = Future.value();
 
+  /// Saved data exists but could not be read. Nothing is shown or written
+  /// until a copy is restored.
+  bool unreadable = false;
+
   /// Set when the last save failed, so the screen can say so.
   Object? saveError;
 
@@ -307,6 +311,7 @@ class AppStore extends ChangeNotifier {
     await json.save(d);
     _data = d;
     saveError = null;
+    unreadable = false;
     notifyListeners();
     onChanged?.call(d);
   }
