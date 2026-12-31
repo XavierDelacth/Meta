@@ -1,4 +1,4 @@
-package com.example.minha_app
+package app.cronograma2027
 
 import io.flutter.embedding.android.FlutterActivity
 
