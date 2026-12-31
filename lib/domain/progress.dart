@@ -65,8 +65,9 @@ double _course(ExamRecord? r) =>
 double _thesis(AppData d) {
   final t = d.thesis;
   final reviews = t.reviews.values.fold(0.0, (s, r) => s + r.average) / 40;
-  final grade = t.grade;
-  if (grade == null || t.defence?.year != 2027 || !defenceUnlocked(d)) return reviews;
+  final defended = t.defence?.year == 2027 && defenceUnlocked(d);
+  // The average of TCC1 and TCC2, or the defence if it went better.
+  final grade = max(t.average ?? 0, defended ? t.grade ?? 0 : 0);
   if (grade > thesisTarget) return 1;
   return grade >= passGrade ? max(0.75, reviews) : reviews;
 }

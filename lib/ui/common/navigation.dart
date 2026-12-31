@@ -45,6 +45,7 @@ Future<void> openRequest(BuildContext context, PendingRequest r) => switch (r.ki
       RequestKind.startWeight => openForm(context, const StartWeightForm()),
       RequestKind.startEnglish => openForm(context, const EnglishStartForm()),
       RequestKind.grade || RequestKind.resitDate || RequestKind.examPhoto => openGoal(context, r.goalId!),
+      RequestKind.thesisGrade => openForm(context, ThesisGradeForm(r.number!)),
       RequestKind.monthWeight => openForm(context, WeighInForm(month: r.number)),
       RequestKind.quarter => push(context, QuarterReviewPage(r.number!)),
       RequestKind.interviewAnswer => push(context, const JobPage()),

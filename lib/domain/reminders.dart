@@ -55,7 +55,15 @@ List<Reminder> buildReminders(AppData d, DateTime now) {
           add(day, ReminderKind.grade, text, evening: evening, goalId: g.id);
         });
       case GoalKind.thesis:
-        dated(d.thesis.phase1End, ReminderKind.datedGoal, goalId: g.id, name: 'TCC1');
+        for (final part in [1, 2]) {
+          if (d.thesis.gradeOf(part) != null) continue;
+          final end = d.thesis.endOf(part);
+          final name = 'TCC$part';
+          add(end.addMonths(-1), ReminderKind.datedGoal, ReminderText.monthBefore, goalId: g.id, name: name);
+          add(end.addDays(-15), ReminderKind.datedGoal, ReminderText.halfMonthBefore, goalId: g.id, name: name);
+          add(d.thesis.askAgainOn(part) ?? end, ReminderKind.grade, ReminderText.askGrade,
+              evening: true, goalId: g.id, name: name);
+        }
         final defence = d.thesis.defence;
         if (defence != null && d.thesis.grade == null) {
           dated(defence, ReminderKind.datedGoal, goalId: g.id);

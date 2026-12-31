@@ -481,7 +481,7 @@ abstract class L10n {
   /// No description provided for @countThesis.
   ///
   /// In pt, this message translates to:
-  /// **'Cada trimestre vale um quarto do peso, pela média das notas de 0 a 10. Defendido em 2027 com mais de 17, vale tudo.'**
+  /// **'Média de TCC1 e TCC2 acima de 17: peso completo. Até lá, contam as avaliações de cada trimestre.'**
   String get countThesis;
 
   /// No description provided for @countWeight.
@@ -729,6 +729,36 @@ abstract class L10n {
   /// In pt, this message translates to:
   /// **'A data e a nota da defesa são apagadas.'**
   String get notDefendedBody;
+
+  /// No description provided for @tcc2Ends.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fim do TCC2'**
+  String get tcc2Ends;
+
+  /// No description provided for @thesisGrades.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas finais'**
+  String get thesisGrades;
+
+  /// No description provided for @averageTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Média'**
+  String get averageTitle;
+
+  /// No description provided for @phasesError.
+  ///
+  /// In pt, this message translates to:
+  /// **'O TCC2 tem de acabar depois de começar.'**
+  String get phasesError;
+
+  /// No description provided for @reqThesisGrade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Que nota final tiveste a {part}?'**
+  String reqThesisGrade(String part);
 
   /// No description provided for @tcc1Ends.
   ///

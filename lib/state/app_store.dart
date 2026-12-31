@@ -182,9 +182,26 @@ class AppStore extends ChangeNotifier {
     _record(_data.copyWith(thesis: _data.thesis.copyWith(reviews: {..._data.thesis.reviews, quarter: r})));
   }
 
-  void setThesisPhases(Day phase1End, Day phase2Start) {
-    _check(phase1End.isBefore(phase2Start), 'phases');
-    _record(_data.copyWith(thesis: _data.thesis.copyWith(phase1End: phase1End, phase2Start: phase2Start)));
+  void setThesisPhases(Day phase1End, Day phase2Start, Day phase2End) {
+    _check(phase1End.isBefore(phase2Start) && phase2Start.isBefore(phase2End), 'phases');
+    _record(_data.copyWith(
+      thesis: _data.thesis.copyWith(phase1End: phase1End, phase2Start: phase2Start, phase2End: phase2End),
+    ));
+  }
+
+  /// [part] is 1 for TCC1 and 2 for TCC2.
+  void setThesisGrade(int part, double grade) {
+    _check(grade >= 0 && grade <= 20, 'grade');
+    _record(_data.copyWith(
+      thesis: _data.thesis.copyWith(grade1: part == 1 ? grade : null, grade2: part == 2 ? grade : null),
+    ));
+  }
+
+  void postponeThesisGrade(int part) {
+    final day = today().addDays(3);
+    _record(_data.copyWith(
+      thesis: _data.thesis.copyWith(askAgain1: part == 1 ? day : null, askAgain2: part == 2 ? day : null),
+    ));
   }
 
   void setDefence({required Day defence, double? grade}) {
@@ -195,19 +212,9 @@ class AppStore extends ChangeNotifier {
 
   void setNotDefended() => _thesis(notDefended: true);
 
-  void _thesis({required bool notDefended, Day? defence, double? grade}) {
-    final t = _data.thesis;
-    _record(_data.copyWith(
-      thesis: ThesisRecord(
-        phase1End: t.phase1End,
-        phase2Start: t.phase2Start,
-        reviews: t.reviews,
-        notDefended: notDefended,
-        defence: defence,
-        grade: grade,
-      ),
-    ));
-  }
+  void _thesis({required bool notDefended, Day? defence, double? grade}) => _record(_data.copyWith(
+        thesis: _data.thesis.withDefence(notDefended: notDefended, defence: defence, grade: grade),
+      ));
 
   // Health
 

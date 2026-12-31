@@ -49,6 +49,22 @@ class ThesisPage extends StatelessWidget {
             ),
           ],
         ),
+        SectionTitle(l.thesisGrades),
+        Panel(
+          children: [
+            for (final part in [1, 2]) _GradeRow(part),
+            if (t.average != null)
+              PanelRow(
+                title: l.averageTitle,
+                trailing: Text(
+                  l.gradeValue(fmtNumber(t.average!, lang, digits: 2)),
+                  style: context.text.headlineSmall?.copyWith(
+                    color: t.average! > thesisTarget ? context.colors.done : null,
+                  ),
+                ),
+              ),
+          ],
+        ),
         SectionTitle(l.quarters),
         Panel(
           children: [
@@ -97,6 +113,98 @@ class ThesisPage extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Final grade of TCC1 or TCC2.
+class _GradeRow extends StatelessWidget {
+  const _GradeRow(this.part);
+
+  final int part;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = context.lang;
+    final t = context.data.thesis;
+    final grade = t.gradeOf(part);
+    final again = t.askAgainOn(part);
+    final due = !context.today.isBefore(again ?? t.endOf(part));
+    void enter() => openForm(context, ThesisGradeForm(part));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PanelRow(
+          title: 'TCC$part',
+          subtitle: grade != null
+              ? null
+              : again != null
+                  ? l.askAgain(fmtDay(again, lang))
+                  : l.until(fmtDay(t.endOf(part), lang)),
+          trailing: grade == null
+              ? null
+              : Text(l.gradeValue(fmtNumber(grade, lang, digits: 2)), style: context.text.titleLarge),
+          onTap: enter,
+        ),
+        if (grade == null && due)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            child: Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                FilledButton(onPressed: enter, child: Text(l.enterGrade)),
+                OutlinedButton(
+                  onPressed: () {
+                    if (context.ensureOpen()) context.store.postponeThesisGrade(part);
+                  },
+                  child: Text(l.notOutYet),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class ThesisGradeForm extends StatefulWidget {
+  const ThesisGradeForm(this.part, {super.key});
+
+  final int part;
+
+  @override
+  State<ThesisGradeForm> createState() => _ThesisGradeFormState();
+}
+
+class _ThesisGradeFormState extends State<ThesisGradeForm> {
+  final _grade = TextEditingController();
+  bool _ready = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final g = context.data.thesis.gradeOf(widget.part);
+    if (!_ready && g != null) _grade.text = fmtNumber(g, context.lang, digits: 3);
+    _ready = true;
+  }
+
+  @override
+  void dispose() {
+    _grade.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FormBody(
+        title: context.l.reqThesisGrade('TCC${widget.part}'),
+        onSave: () {
+          final g = parseDecimal(_grade.text);
+          if (g == null || g > 20) return context.l.gradeError;
+          context.store.setThesisGrade(widget.part, g);
+          return null;
+        },
+        children: [TextInput(_grade, label: context.l.grade, decimal: true, helper: context.l.gradeHint)],
+      );
 }
 
 /// A quarter that opens for review on its last day.
@@ -207,14 +315,17 @@ class ThesisPhasesForm extends StatefulWidget {
 
 class _ThesisPhasesFormState extends State<ThesisPhasesForm> {
   Day? _start;
+  Day? _end;
 
   @override
   Widget build(BuildContext context) {
     final start = _start ?? context.data.thesis.phase2Start;
+    final end = _end ?? context.data.thesis.phase2End;
     return FormBody(
       title: 'TCC2',
       onSave: () {
-        context.store.setThesisPhases(start.addDays(-1), start);
+        if (!start.isBefore(end)) return context.l.phasesError;
+        context.store.setThesisPhases(start.addDays(-1), start, end);
         return null;
       },
       children: [
@@ -224,6 +335,7 @@ class _ThesisPhasesFormState extends State<ThesisPhasesForm> {
           first: const Day(2027, 1, 2),
           onChanged: (d) => setState(() => _start = d),
         ),
+        DayField(label: context.l.tcc2Ends, value: end, onChanged: (d) => setState(() => _end = d)),
       ],
     );
   }

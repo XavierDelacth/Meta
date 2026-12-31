@@ -30,8 +30,12 @@ AppData fullData() {
       reviews: {
         1: const ThesisReview(own: 8, tutor: 9, professor: 7, comment: 'ok'),
       },
-      notDefended: true,
-    ),
+      phase2End: const Day(2027, 7, 30),
+      grade1: 15,
+      grade2: 16.5,
+      askAgain1: d,
+      askAgain2: d,
+    ).withDefence(notDefended: true),
     startKg: 120.5,
     weighIns: [const WeighIn(id: 'w', day: d, kg: 118.2, reason: 'viagem')],
     diary: [

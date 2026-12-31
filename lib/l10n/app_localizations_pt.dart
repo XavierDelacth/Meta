@@ -263,7 +263,7 @@ class L10nPt extends L10n {
 
   @override
   String get countThesis =>
-      'Cada trimestre vale um quarto do peso, pela média das notas de 0 a 10. Defendido em 2027 com mais de 17, vale tudo.';
+      'Média de TCC1 e TCC2 acima de 17: peso completo. Até lá, contam as avaliações de cada trimestre.';
 
   @override
   String get countWeight =>
@@ -408,6 +408,23 @@ class L10nPt extends L10n {
 
   @override
   String get notDefendedBody => 'A data e a nota da defesa são apagadas.';
+
+  @override
+  String get tcc2Ends => 'Fim do TCC2';
+
+  @override
+  String get thesisGrades => 'Notas finais';
+
+  @override
+  String get averageTitle => 'Média';
+
+  @override
+  String get phasesError => 'O TCC2 tem de acabar depois de começar.';
+
+  @override
+  String reqThesisGrade(String part) {
+    return 'Que nota final tiveste a $part?';
+  }
 
   @override
   String get tcc1Ends => 'Fim do TCC1';

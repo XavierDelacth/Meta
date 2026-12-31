@@ -6,8 +6,10 @@ import 'reminders.dart';
 
 enum RequestKind {
   startWeight, startEnglish, grade, resitDate, examPhoto, monthWeight, quarter, interviewAnswer,
-  jobStart,
+  jobStart, thesisGrade,
 }
+
+enum ThesisDate { tcc1Ends, tcc2Starts, tcc2Ends }
 
 /// Something the app is waiting for the user to answer.
 class PendingRequest {
@@ -16,7 +18,7 @@ class PendingRequest {
   final RequestKind kind;
   final String? goalId;
 
-  /// Month or quarter.
+  /// Month, quarter, or 1 and 2 for TCC1 and TCC2.
   final int? number;
   final Interview? interview;
 }
@@ -43,6 +45,13 @@ List<PendingRequest> pendingRequests(AppData d, Day today) {
     };
     if (from != null && !today.isBefore(from)) {
       out.add(PendingRequest(RequestKind.grade, goalId: g.id));
+    }
+  }
+
+  for (final part in [1, 2]) {
+    final from = d.thesis.askAgainOn(part) ?? d.thesis.endOf(part);
+    if (d.thesis.gradeOf(part) == null && !today.isBefore(from)) {
+      out.add(PendingRequest(RequestKind.thesisGrade, goalId: 'thesis', number: part));
     }
   }
 
@@ -79,8 +88,7 @@ class DatedItem {
   final String? goalId;
   final String? name;
 
-  /// The end of TCC1 or the start of TCC2.
-  final ThesisPhase? phase;
+  final ThesisDate? phase;
 }
 
 /// Every date of the year, for the timeline.
@@ -88,8 +96,9 @@ List<DatedItem> yearDates(AppData d) => [
       for (final g in d.goals)
         if (g.due != null && g.kind != GoalKind.habit && g.kind != GoalKind.quarterly && g.kind != GoalKind.monthlyRace && g.kind != GoalKind.thesis)
           DatedItem(g.due!, goalId: g.id),
-      DatedItem(d.thesis.phase1End, goalId: 'thesis', phase: ThesisPhase.tcc1),
-      DatedItem(d.thesis.phase2Start, goalId: 'thesis', phase: ThesisPhase.tcc2),
+      DatedItem(d.thesis.phase1End, goalId: 'thesis', phase: ThesisDate.tcc1Ends),
+      DatedItem(d.thesis.phase2Start, goalId: 'thesis', phase: ThesisDate.tcc2Starts),
+      DatedItem(d.thesis.phase2End, goalId: 'thesis', phase: ThesisDate.tcc2Ends),
       if (d.thesis.defence != null) DatedItem(d.thesis.defence!, goalId: 'thesis'),
       for (final e in d.exams.entries)
         if (e.value.resitDate != null) DatedItem(e.value.resitDate!, goalId: e.key),

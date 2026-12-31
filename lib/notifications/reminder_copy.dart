@@ -43,7 +43,9 @@ String goalTitle(Goal g, String language) =>
 
 /// A month before the 31st is the 30th, so the date cannot be derived from it.
 Day? _eventDay(Reminder r, AppData d) {
-  if (r.goalId == 'thesis') return r.name == null ? d.thesis.defence : d.thesis.phase1End;
+  if (r.goalId == 'thesis') {
+    return r.name == null ? d.thesis.defence : d.thesis.endOf(r.name == 'TCC1' ? 1 : 2);
+  }
   if (r.goalId != null && r.name == null) return d.goal(r.goalId!).due;
   final at = Day.fromDateTime(r.at);
   for (final race in d.races) {

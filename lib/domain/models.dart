@@ -179,39 +179,94 @@ class ThesisRecord {
   const ThesisRecord({
     required this.phase1End,
     required this.phase2Start,
+    this.phase2End = defaultPhase2End,
+    this.grade1,
+    this.grade2,
+    this.askAgain1,
+    this.askAgain2,
     this.reviews = const {},
     this.notDefended = false,
     this.defence,
     this.grade,
   });
 
+  /// The phase grades came later, so older data does not have them.
   factory ThesisRecord.fromJson(Json j) => ThesisRecord(
         phase1End: _day(j['phase1End'])!,
         phase2Start: _day(j['phase2Start'])!,
+        phase2End: _day(j['phase2End']) ?? defaultPhase2End,
+        grade1: _double(j['grade1']),
+        grade2: _double(j['grade2']),
+        askAgain1: _day(j['askAgain1']),
+        askAgain2: _day(j['askAgain2']),
         reviews: _intMap(j['reviews'], (v) => ThesisReview.fromJson(_obj(v))),
         notDefended: j['notDefended'] as bool,
         defence: _day(j['defence']),
         grade: _double(j['grade']),
       );
 
+  static const defaultPhase2End = Day(2027, 7, 31);
+
   final Day phase1End;
   final Day phase2Start;
+  final Day phase2End;
+
+  /// Final grades of TCC1 and TCC2, 0 to 20.
+  final double? grade1;
+  final double? grade2;
+  final Day? askAgain1;
+  final Day? askAgain2;
   final Map<int, ThesisReview> reviews;
   final bool notDefended;
   final Day? defence;
+
+  /// Grade of the defence.
   final double? grade;
+
+  double? gradeOf(int part) => part == 1 ? grade1 : grade2;
+  Day? askAgainOn(int part) => part == 1 ? askAgain1 : askAgain2;
+
+  /// The day the grade of TCC1 or TCC2 is first asked.
+  Day endOf(int part) => part == 1 ? phase1End : phase2End;
+
+  /// Of TCC1 and TCC2, once both are known.
+  double? get average => grade1 == null || grade2 == null ? null : (grade1! + grade2!) / 2;
 
   ThesisRecord copyWith({
     Day? phase1End,
     Day? phase2Start,
+    Day? phase2End,
+    double? grade1,
+    double? grade2,
+    Day? askAgain1,
+    Day? askAgain2,
     Map<int, ThesisReview>? reviews,
-    bool? notDefended,
   }) =>
       ThesisRecord(
         phase1End: phase1End ?? this.phase1End,
         phase2Start: phase2Start ?? this.phase2Start,
+        phase2End: phase2End ?? this.phase2End,
+        grade1: grade1 ?? this.grade1,
+        grade2: grade2 ?? this.grade2,
+        askAgain1: askAgain1 ?? this.askAgain1,
+        askAgain2: askAgain2 ?? this.askAgain2,
         reviews: reviews ?? this.reviews,
-        notDefended: notDefended ?? this.notDefended,
+        notDefended: notDefended,
+        defence: defence,
+        grade: grade,
+      );
+
+  /// Replaces everything about the defence; what is left out is erased.
+  ThesisRecord withDefence({required bool notDefended, Day? defence, double? grade}) => ThesisRecord(
+        phase1End: phase1End,
+        phase2Start: phase2Start,
+        phase2End: phase2End,
+        grade1: grade1,
+        grade2: grade2,
+        askAgain1: askAgain1,
+        askAgain2: askAgain2,
+        reviews: reviews,
+        notDefended: notDefended,
         defence: defence,
         grade: grade,
       );
@@ -219,6 +274,11 @@ class ThesisRecord {
   Json toJson() => {
         'phase1End': phase1End.iso,
         'phase2Start': phase2Start.iso,
+        'phase2End': phase2End.iso,
+        'grade1': grade1,
+        'grade2': grade2,
+        'askAgain1': askAgain1?.iso,
+        'askAgain2': askAgain2?.iso,
         'reviews': {for (final e in reviews.entries) '${e.key}': e.value.toJson()},
         'notDefended': notDefended,
         'defence': defence?.iso,

@@ -69,6 +69,7 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 
 ### TCC
 - **Fases:** TCC1 até 28/02/2027 e TCC2 a partir de 01/03/2027. A app mostra a fase atual; as datas são editáveis.
+- **Notas finais:** a app pergunta a nota de TCC1 a 28/02 e a de TCC2 a 31/07 (0 a 20); "Ainda não saiu" volta a perguntar 3 dias depois. A média das duas decide os pontos: acima de 17 dá os 6%; de 9,5 a 17, o maior valor entre 4,5% e o das avaliações. Se houver defesa em 2027, conta a melhor das duas notas. **[proposta]**
 - **Avaliação trimestral:** a 31/03, 30/06, 30/09 e 31/12, a app avisa e pede três notas de 0 a 10: como acho que o TCC está, feedback do tutor e feedback do professor de TCC2. Há um comentário opcional.
 - As notas do tutor e do professor podem ficar vazias se ainda não houve feedback. A nota do trimestre é a média das que foram dadas.
 - Cada trimestre vale um quarto dos 6% (1,5%). Exemplo: média de 8 dá 1,2%. **[proposta]**
@@ -151,7 +152,7 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 | Spider-Man: Beyond the Spider-Verse | 18/06 |
 | Computador para a mãe | até 30/09 |
 | TCC1 | até 28/02 |
-| TCC2 | a partir de 01/03 |
+| TCC2 | de 01/03 a 31/07 |
 | Perda de peso | até 31/10 |
 | Angola Developer Summit | 11/12 |
 | DevFest Luanda | 12/12 |

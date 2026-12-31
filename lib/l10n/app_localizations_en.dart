@@ -262,7 +262,7 @@ class L10nEn extends L10n {
 
   @override
   String get countThesis =>
-      'Each quarter is worth a quarter of the weight, from the average of the 0–10 scores. Defended in 2027 above 17, it counts in full.';
+      'TCC1 and TCC2 average above 17: full weight. Until then, each quarter\'s review counts.';
 
   @override
   String get countWeight =>
@@ -408,6 +408,23 @@ class L10nEn extends L10n {
 
   @override
   String get notDefendedBody => 'The defence date and grade are deleted.';
+
+  @override
+  String get tcc2Ends => 'TCC2 ends';
+
+  @override
+  String get thesisGrades => 'Final grades';
+
+  @override
+  String get averageTitle => 'Average';
+
+  @override
+  String get phasesError => 'TCC2 must end after it starts.';
+
+  @override
+  String reqThesisGrade(String part) {
+    return 'What was your final grade in $part?';
+  }
 
   @override
   String get tcc1Ends => 'TCC1 ends';

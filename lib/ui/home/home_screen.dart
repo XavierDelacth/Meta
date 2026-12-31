@@ -216,6 +216,7 @@ class _RequestRow extends StatelessWidget {
       RequestKind.startWeight => (Icons.monitor_weight_outlined, l.reqStartWeight),
       RequestKind.startEnglish => (Icons.translate, l.reqStartEnglish),
       RequestKind.grade => (Icons.school_outlined, l.reqGrade(goal())),
+      RequestKind.thesisGrade => (Icons.school_outlined, l.reqThesisGrade('TCC${r.number}')),
       RequestKind.resitDate => (Icons.event_outlined, l.reqResitDate(goal())),
       RequestKind.examPhoto => (Icons.photo_camera_outlined, l.reqExamPhoto(goal())),
       RequestKind.monthWeight => (
@@ -248,8 +249,9 @@ class DatedRow extends StatelessWidget {
     final done = goal != null && goalFraction(context.data, goal) >= 1;
     return PanelRow(
       title: switch (item.phase) {
-        ThesisPhase.tcc1 => l.tcc1Ends,
-        ThesisPhase.tcc2 => l.tcc2Starts,
+        ThesisDate.tcc1Ends => l.tcc1Ends,
+        ThesisDate.tcc2Starts => l.tcc2Starts,
+        ThesisDate.tcc2Ends => l.tcc2Ends,
         null => goal == null ? item.name! : context.goalName(goal),
       },
       subtitle: !showDistance || n < 0

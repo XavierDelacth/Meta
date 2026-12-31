@@ -59,9 +59,9 @@ void main() {
     AppData t(Day? defence) => _seed.copyWith(
           thesis: ThesisRecord(phase1End: _seed.thesis.phase1End, phase2Start: _seed.thesis.phase2Start, defence: defence),
         );
-    expect(_at(t(const Day(2027, 11, 20)), _goal('thesis')).skip(3), ['10-20 8:00', '11-05 8:00', '11-20 8:00']);
+    expect(_at(t(const Day(2027, 11, 20)), _goal('thesis')).skip(6), ['10-20 8:00', '11-05 8:00', '11-20 8:00']);
     // The end of TCC1 always warns.
-    expect(_at(t(null), _goal('thesis')), ['01-28 8:00', '02-13 8:00', '02-28 8:00']);
+    expect(_at(t(null), _goal('thesis')), ['01-28 8:00', '02-13 8:00', '02-28 20:00', '06-30 8:00', '07-16 8:00', '07-31 20:00']);
   });
 
   test('report every 3 days, counted from the last record', () {

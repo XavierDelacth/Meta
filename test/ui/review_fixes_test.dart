@@ -56,10 +56,10 @@ void main() {
   test('TCC phases are in the timeline and TCC1 is announced', () {
     final d = readyData();
     final days = [for (final x in yearDates(d)) if (x.goalId == 'thesis') x.day];
-    expect(days, [const Day(2027, 2, 28), const Day(2027, 3, 1)]);
+    expect(days, [const Day(2027, 2, 28), const Day(2027, 3, 1), const Day(2027, 7, 31)]);
     final r = buildReminders(d, DateTime(2027)).where((r) => r.goalId == 'thesis').toList();
     expect([for (final x in r) x.text],
-        [ReminderText.monthBefore, ReminderText.halfMonthBefore, ReminderText.today]);
+        [for (var i = 0; i < 2; i++) ...[ReminderText.monthBefore, ReminderText.halfMonthBefore, ReminderText.askGrade]]);
     expect(reminderCopy(r.first, d).title, contains('TCC1'));
     expect(reminderCopy(r.first, d).body, contains('28 fev'));
   });
