@@ -1,1 +1,770 @@
-{"@@locale":"pt","home":"Início"}
+{
+  "@@locale": "pt",
+  "home": "Início",
+  "goals": "Metas",
+  "diary": "Diário",
+  "week": "Semana",
+  "more": "Mais",
+  "timeline": "Cronograma",
+  "balance": "Balanço",
+  "settings": "Definições",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Apagar",
+  "edit": "Editar",
+  "add": "Adicionar",
+  "close": "Fechar",
+  "yes": "Sim",
+  "no": "Não",
+  "saved": "Guardado",
+  "deleted": "Apagado",
+  "optional": "{label} (opcional)",
+  "@optional": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTitle": "Apagar este registo?",
+  "deleteBody": "Não é possível recuperá-lo depois.",
+  "yearClosed": "2027 está fechado. Já não é possível alterar registos.",
+  "saveFailed": "A última alteração não ficou guardada. Verifica o espaço livre no telemóvel.",
+  "quarterName": "{n}.º trimestre",
+  "@quarterName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLeft": "{n, plural, =0{Último dia do ano} =1{Falta 1 dia} other{Faltam {n} dias}}",
+  "@daysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startsIn": "{n, plural, =1{2027 começa amanhã} other{Faltam {n} dias para começar}}",
+  "@startsIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "yearOver": "2027 terminou",
+  "trackEarned": "do que prometeste",
+  "trackSemantics": "{earned} realizado. Ritmo para hoje: {expected}.",
+  "@trackSemantics": {
+    "placeholders": {
+      "earned": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "paceAhead": "{n} pontos à frente do ritmo",
+  "@paceAhead": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "paceBehind": "{n} pontos atrás do ritmo",
+  "@paceBehind": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "paceOn": "No ritmo certo",
+  "paceMarker": "Onde devias ir hoje: {n}",
+  "@paceMarker": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "today": "Hoje",
+  "tomorrow": "Amanhã",
+  "inDays": "daqui a {n} dias",
+  "@inDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsStart": "Os hábitos começam a contar a 1 de janeiro.",
+  "habitsEnded": "Os hábitos de 2027 terminaram. Ainda podes marcar dias em falta na Semana.",
+  "streakDays": "{n, plural, =0{Começa hoje} =1{1 dia seguido} other{{n} dias seguidos}}",
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "toAnswer": "Para responder",
+  "nextUp": "A seguir",
+  "nothingNext": "Não há mais datas marcadas.",
+  "reqStartWeight": "Qual é o teu peso inicial?",
+  "reqStartEnglish": "Qual é o teu nível de inglês hoje?",
+  "reqGrade": "Que nota tiveste a {course}?",
+  "@reqGrade": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "reqResitDate": "Quando é o recurso de {course}?",
+  "@reqResitDate": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "reqExamPhoto": "Falta a foto de {course}",
+  "@reqExamPhoto": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "reqMonthWeight": "Com quantos quilos fechaste {month}?",
+  "@reqMonthWeight": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "reqQuarter": "Avalia o {quarter}",
+  "@reqQuarter": {
+    "placeholders": {
+      "quarter": {
+        "type": "String"
+      }
+    }
+  },
+  "reqInterviewAnswer": "A {company} já respondeu?",
+  "@reqInterviewAnswer": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "reqJobStart": "Quando começas na {company}?",
+  "@reqJobStart": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "areaAcademic": "Académicos",
+  "areaHealth": "Saúde",
+  "areaSkills": "Competências",
+  "areaSpiritual": "Espiritual",
+  "areaWork": "Profissional",
+  "areaCourses": "Cursos",
+  "areaBooks": "Livros",
+  "areaRunning": "Corrida",
+  "areaGift": "Presente",
+  "areaEvents": "Eventos e filmes",
+  "ofWeight": "{earned} de {weight}",
+  "@ofWeight": {
+    "placeholders": {
+      "earned": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "howItCounts": "Como conta",
+  "countCourse": "Com 9,5 ou mais e uma foto, ganhas o peso completo em qualquer fase.",
+  "countThesis": "Cada trimestre vale um quarto do peso, pela média das notas de 0 a 10. Defendido em 2027 com mais de 17, vale tudo.",
+  "countWeight": "Conta os quilos perdidos na última pesagem, a dividir por 40. Ginásio e cardio não dão pontos.",
+  "countEnglish": "Os níveis entre o inicial e o B2 dividem o peso em partes iguais.",
+  "countQuarterly": "Cada trimestre vale um quarto do peso. És tu que dás a percentagem.",
+  "countHabit": "Cada dia marcado vale 1 de 365. Podes marcar dias passados.",
+  "countJob": "O peso completo entra quando começares a trabalhar em 2027.",
+  "countPercent": "Conta a percentagem do curso que já fizeste.",
+  "countBook": "Conta as páginas lidas sobre o total.",
+  "countRace": "Cada mês com uma prova de 5 km ou mais, e foto, vale 1 de 12.",
+  "countPhoto": "Só fica concluído com uma foto.",
+  "examTitle": "Exame",
+  "resitTitle": "Recurso",
+  "specialTitle": "Exame especial",
+  "grade": "Nota",
+  "gradeHint": "0 a 20",
+  "gradeError": "Escreve uma nota entre 0 e 20.",
+  "gradeValue": "{n} valores",
+  "@gradeValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notOutYet": "Ainda não saiu",
+  "askAgain": "Volto a perguntar a {day}",
+  "@askAgain": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "enterGrade": "Inserir nota",
+  "resitDate": "Data do recurso",
+  "photoMissing": "Falta a foto",
+  "coursePassed": "Eliminada",
+  "courseFailed": "Não eliminada",
+  "coursePhotoHelp": "Tira uma foto à pauta, por exemplo, para finalizar o registo.",
+  "secondPhoto": "Segunda foto",
+  "currentPhase": "Fase atual: {phase}",
+  "@currentPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "until": "até {day}",
+  "@until": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "from": "a partir de {day}",
+  "@from": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewAction": "Avaliar",
+  "reviewOwn": "Como acho que está",
+  "reviewTutor": "Feedback do tutor",
+  "reviewProfessor": "Feedback do professor de TCC2",
+  "noFeedback": "Ainda sem feedback",
+  "comment": "Comentário",
+  "averageOf": "Média {n}",
+  "@averageOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "defence": "Defesa",
+  "defenceLocked": "Para registares a defesa, falta eliminar: {courses}.",
+  "@defenceLocked": {
+    "placeholders": {
+      "courses": {
+        "type": "String"
+      }
+    }
+  },
+  "notDefended": "Ainda não defendi o meu TCC",
+  "defended": "Já defendi",
+  "defenceDay": "Dia da defesa",
+  "thesisReviewTitle": "TCC, {quarter}",
+  "@thesisReviewTitle": {
+    "placeholders": {
+      "quarter": {
+        "type": "String"
+      }
+    }
+  },
+  "startWeight": "Peso inicial",
+  "weightKg": "Peso em kg",
+  "kgError": "Escreve um peso válido, por exemplo 98,5.",
+  "addWeighIn": "Registar peso",
+  "weightReason": "Motivo",
+  "day": "Dia",
+  "evolution": "Evolução",
+  "planLine": "Plano",
+  "realLine": "Peso real",
+  "gymLegend": "Ginásio",
+  "cardioLegend": "Cardio",
+  "gainedKg": "Ganhaste {n} kg este mês",
+  "@gainedKg": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lostKg": "Perdeste {n} kg este mês",
+  "@lostKg": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sameKg": "O peso manteve-se este mês",
+  "totalLost": "Total perdido",
+  "totalPlanned": "Plano até agora",
+  "toPlan": "Faltam {n} kg para voltares ao plano",
+  "@toPlan": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "aheadPlan": "Estás dentro do plano",
+  "kg": "{n} kg",
+  "@kg": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noWeights": "Regista o teu peso para veres a evolução.",
+  "gymToday": "Hoje fui ao ginásio",
+  "didCardio": "Fizeste cardio?",
+  "gymDaysMonth": "Ginásio: {gym} dias. Cardio: {cardio} dias.",
+  "@gymDaysMonth": {
+    "placeholders": {
+      "cardio": {
+        "type": "String"
+      },
+      "gym": {
+        "type": "String"
+      }
+    }
+  },
+  "gymWithCardio": "Ginásio com cardio",
+  "gymNoCardio": "Ginásio sem cardio",
+  "noGym": "Sem ginásio",
+  "weighIns": "Pesagens",
+  "englishStart": "Nível inicial",
+  "englishLevel": "Nível atual",
+  "levelA0": "A começar",
+  "studiedToday": "Hoje estudei inglês",
+  "usingEnglish": "Tens usado o inglês?",
+  "usingHow": "Em quê?",
+  "minutes": "Minutos",
+  "minutesValue": "{n} min",
+  "@minutesValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "englishReviewTitle": "Inglês, {quarter}",
+  "@englishReviewTitle": {
+    "placeholders": {
+      "quarter": {
+        "type": "String"
+      }
+    }
+  },
+  "notReviewed": "Por avaliar",
+  "calledForInterview": "Fui chamado para uma entrevista",
+  "interview": "Entrevista",
+  "company": "Empresa",
+  "companyError": "Escreve o nome da empresa.",
+  "sector": "Setor",
+  "interviewDay": "Dia da entrevista",
+  "howItWent": "Como correu",
+  "notRated": "Ainda sem nota",
+  "pendingList": "Pendentes",
+  "acceptedList": "Aceites",
+  "memoryList": "Lembranças",
+  "accepted": "Fui aceite",
+  "rejected": "Não fui aceite",
+  "startedOn": "Comecei no dia",
+  "startedDay": "Começaste a {day}",
+  "@startedDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "setStart": "Indicar o dia em que comecei",
+  "noInterviews": "Quando fores chamado, regista aqui a empresa e como correu.",
+  "openCourse": "Abrir o curso",
+  "percentDone": "Percentagem concluída",
+  "linkFailed": "Não foi possível abrir a página. Verifica a internet.",
+  "pagesRead": "{read} de {total} páginas",
+  "@pagesRead": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "pages": "Páginas lidas",
+  "totalPages": "Total de páginas",
+  "setPages": "Indicar páginas",
+  "pagesError": "As páginas lidas não podem passar do total.",
+  "lessPage": "Menos uma página",
+  "morePage": "Mais uma página",
+  "takePhoto": "Tirar foto",
+  "fromGallery": "Escolher da galeria",
+  "removePhoto": "Remover foto",
+  "photo": "Foto",
+  "photoFailed": "Não foi possível obter a foto. Confirma as permissões e tenta de novo.",
+  "photoRecovered": "Recuperámos a foto que tinhas tirado.",
+  "finish": "Concluir",
+  "finishNeedsPhoto": "Adiciona uma foto para concluir.",
+  "doneOn": "Concluído a {day}",
+  "@doneOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "reopen": "Reabrir",
+  "reopenTitle": "Reabrir esta meta?",
+  "reopenBody": "A foto é apagada e os pontos saem do total.",
+  "changeImage": "Trocar a imagem",
+  "eventDay": "Data: {day}",
+  "@eventDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "addRace": "Adicionar prova",
+  "raceName": "Nome da prova",
+  "raceNameError": "Escreve o nome da prova.",
+  "place": "Local",
+  "distanceKm": "Distância em km",
+  "kmError": "Escreve uma distância válida.",
+  "tchacoCalendar": "Ver calendário da Tchaco",
+  "noRaces": "Adiciona a primeira prova. A Tchaco publica as datas no site.",
+  "raceNoPhoto": "Sem foto, ainda não conta",
+  "raceShort": "Menos de 5 km, não conta",
+  "raceCounts": "Conta para {month}",
+  "@raceCounts": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "kmValue": "{n} km",
+  "@kmValue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dDance": "Dancei",
+  "dGym": "Fui ao ginásio",
+  "dEnglish": "Estudei inglês",
+  "dClothing": "Comprei roupa",
+  "dSaidNo": "Disse não",
+  "dCommunication": "Comuniquei bem",
+  "dRun": "Corri",
+  "dOther": "Outro",
+  "diaryQuestion": "O que fizeste?",
+  "hintDance": "Que dança? Por exemplo, kizomba",
+  "hintSaidNo": "A que disseste não?",
+  "hintCommunication": "O que aprendeste ou usaste?",
+  "hintClothing": "O que compraste?",
+  "hintEnglish": "O que estudaste?",
+  "hintText": "Escreve o que aconteceu",
+  "diaryEmpty": "Ainda não há registos. Toca num botão acima quando fizeres algo. Dias vazios não tiram pontos.",
+  "clothingType": "Tipo de peça",
+  "cShirt": "Camisa",
+  "cTrousers": "Calças",
+  "cShoes": "Sapatos",
+  "cJacket": "Casaco",
+  "cOther": "Outro",
+  "quality": "Quão boa é",
+  "outOfTen": "{n}/10",
+  "@outOfTen": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "quarterReviewTitle": "Avaliação do {quarter}",
+  "@quarterReviewTitle": {
+    "placeholders": {
+      "quarter": {
+        "type": "String"
+      }
+    }
+  },
+  "quarterIntro": "Lê o que registaste e dá a tua percentagem.",
+  "recordsCount": "{n, plural, =0{Sem registos} =1{1 registo} other{{n} registos}}",
+  "@recordsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clothingSummary": "{n, plural, =1{1 peça} other{{n} peças}}, nota média {avg}",
+  "@clothingSummary": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
+  "quarterNotYet": "Podes avaliar a partir de {day}.",
+  "@quarterNotYet": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "alsoReview": "Avalia também",
+  "tasks": "Tarefas",
+  "newTask": "Nova tarefa",
+  "taskText": "O que vais fazer?",
+  "taskError": "Escreve a tarefa.",
+  "taskGoal": "Meta ligada",
+  "noGoal": "Nenhuma",
+  "habits": "Hábitos",
+  "previousWeek": "Semana anterior",
+  "nextWeek": "Semana seguinte",
+  "noTasks": "Sem tarefas",
+  "addTaskOn": "Adicionar tarefa a {day}",
+  "@addTaskOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "markHabit": "{habit}, {day}",
+  "@markHabit": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineEmpty": "Nada marcado",
+  "finalSentence": "Realizaste {n} do que prometeste para 2027.",
+  "@finalSentence": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "soFar": "Até hoje",
+  "quarters": "Trimestres",
+  "weights": "Pesos das metas",
+  "weightsHelp": "A soma tem de dar 100%.",
+  "weightsMissing": "Falta {n}",
+  "@weightsMissing": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "weightsOver": "Sobra {n}",
+  "@weightsOver": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "weightsOk": "Soma 100%",
+  "weightError": "Escreve um número entre 0 e 100.",
+  "dates": "Datas e nomes",
+  "goalName": "Nome da meta",
+  "startDate": "Início",
+  "dueDate": "Data",
+  "language": "Idioma",
+  "appearance": "Cor",
+  "themeBlue": "Azul",
+  "themeGreen": "Verde",
+  "themeSand": "Areia",
+  "themeEmber": "Brasa",
+  "themeGraphite": "Grafite",
+  "notifications": "Notificações",
+  "notifOn": "Autorizadas",
+  "notifOff": "Bloqueadas. Toca para autorizar.",
+  "notifTest": "Enviar notificação de teste",
+  "notifTestTitle": "As notificações funcionam",
+  "notifTestBody": "É assim que o Meu 2027 te vai lembrar.",
+  "notifHelpTitle": "Os avisos chegam atrasados?",
+  "notifHelpBody": "Alguns telemóveis param as apps para poupar bateria. Nas definições do telemóvel, abre Aplicações, Meu 2027, Bateria e escolhe Sem restrições.",
+  "morningTime": "Eventos e prazos",
+  "eveningTime": "Relatórios e avaliações",
+  "kDated": "Eventos, filmes e prazos",
+  "kBook": "Livros",
+  "kGrade": "Notas das cadeiras",
+  "kReport": "Relatório de 3 em 3 dias",
+  "kQuarter": "Avaliação trimestral",
+  "kWeight": "Fecho do peso do mês",
+  "kRace": "Corridas",
+  "kInterview": "Entrevistas",
+  "kBackup": "Cópia de segurança",
+  "backup": "Cópia de segurança",
+  "backupExport": "Exportar cópia",
+  "backupExportHelp": "Guarda tudo num ficheiro, com as fotos. Envia-o para o teu email ou Drive.",
+  "backupImport": "Importar cópia",
+  "backupImportHelp": "Substitui tudo o que está na app.",
+  "importTitle": "Substituir os dados atuais?",
+  "importBody": "Os registos e as fotos que estão agora na app são trocados pelos da cópia.",
+  "importDo": "Substituir",
+  "importDone": "Cópia restaurada",
+  "importBad": "Este ficheiro não é uma cópia válida do Meu 2027. Os teus dados não mudaram.",
+  "exportFailed": "Não foi possível criar a cópia. Verifica o espaço livre no telemóvel.",
+  "dataBroken": "Não foi possível ler os teus dados",
+  "dataBrokenBody": "Os ficheiros continuam no telemóvel e não foram alterados. Importa a tua última cópia de segurança para continuar.",
+  "nMonthTitle": "Falta 1 mês: {name}",
+  "@nMonthTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nMonthBody": "É a {day}.",
+  "@nMonthBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nHalfTitle": "Faltam 15 dias: {name}",
+  "@nHalfTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nHalfBody": "É a {day}. Está tudo preparado?",
+  "@nHalfBody": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "nTodayTitle": "É hoje: {name}",
+  "@nTodayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nTodayBody": "Quando terminares, regista na app.",
+  "nBookSoonTitle": "Daqui a 15 dias: {name}",
+  "@nBookSoonTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nBookSoonBody": "Já tens o livro?",
+  "nBookStartsTitle": "Começa hoje: {name}",
+  "@nBookStartsTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nBookStartsBody": "Abre a primeira página.",
+  "nBookEndingTitle": "15 dias para acabar: {name}",
+  "@nBookEndingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nBookEndingBody": "Atualiza as páginas que já leste.",
+  "nGradeTitle": "Já saiu a nota de {name}?",
+  "@nGradeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nGradeBody": "Regista-a na app.",
+  "nReportTitle": "O que fizeste nestes dias?",
+  "nReportBody": "Regista os teus hábitos e o diário.",
+  "nQuarterTitle": "Fim do trimestre",
+  "nQuarterBody": "Avalia o TCC, o inglês e as tuas competências.",
+  "nWeightTitle": "Com quantos quilos fechas o mês?",
+  "nWeightBody": "Regista o peso de hoje.",
+  "nRaceTitle": "Ainda sem corrida este mês",
+  "nRaceBody": "Vê o calendário da Tchaco.",
+  "nIvTomorrowTitle": "Entrevista amanhã: {name}",
+  "@nIvTomorrowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nIvTomorrowBody": "Prepara-te e descansa bem.",
+  "nIvTodayTitle": "Entrevista hoje: {name}",
+  "@nIvTodayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nIvTodayBody": "Depois regista como correu.",
+  "nIvAnswerTitle": "A {name} já respondeu?",
+  "@nIvAnswerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nIvAnswerBody": "Atualiza o estado da entrevista.",
+  "nBackupTitle": "Guarda uma cópia do teu ano",
+  "nBackupBody": "Exporta-a nas Definições.",
+  "channelName": "Lembretes"
+}
