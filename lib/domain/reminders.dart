@@ -1,0 +1,149 @@
+import 'day.dart';
+import 'models.dart';
+import 'progress.dart';
+
+enum ReminderText {
+  monthBefore, halfMonthBefore, today, bookSoon, bookStarts, bookEnding, askGrade, report,
+  quarterReview, weightClose, raceMissing, interviewTomorrow, interviewToday, interviewAnswer,
+  backup,
+}
+
+class Reminder {
+  const Reminder({required this.at, required this.kind, required this.text, this.goalId, this.name});
+
+  final DateTime at;
+  final ReminderKind kind;
+  final ReminderText text;
+  final String? goalId;
+
+  /// Race or company name, exactly as typed.
+  final String? name;
+}
+
+/// Android phones refuse more than about 500 pending alarms per app.
+const maxReminders = 450;
+const _yearStart = Day(2027, 1, 1);
+const _yearEnd = Day(2027, 12, 31);
+
+/// Every reminder still to come, in order.
+List<Reminder> buildReminders(AppData d, DateTime now) {
+  final s = d.settings;
+  final out = <Reminder>[];
+
+  void add(Day day, ReminderKind kind, ReminderText text,
+      {bool evening = false, String? goalId, String? name}) {
+    if (s.disabledReminders.contains(kind)) return;
+    if (day.isAfter(kind == ReminderKind.grade ? closingDay : _yearEnd)) return;
+    final at = evening
+        ? day.at(s.eveningHour, s.eveningMinute)
+        : day.at(s.morningHour, s.morningMinute);
+    if (at.isAfter(now)) out.add(Reminder(at: at, kind: kind, text: text, goalId: goalId, name: name));
+  }
+
+  void dated(Day day, ReminderKind kind, {String? goalId, String? name}) {
+    add(day.addMonths(-1), kind, ReminderText.monthBefore, goalId: goalId, name: name);
+    add(day.addDays(-15), kind, ReminderText.halfMonthBefore, goalId: goalId, name: name);
+    add(day, kind, ReminderText.today, goalId: goalId, name: name);
+  }
+
+  for (final g in d.goals) {
+    if (goalFraction(d, g) >= 1) continue;
+    final due = g.due;
+    switch (g.kind) {
+      case GoalKind.course:
+        _grades(d.exams[g.id], due, (day, text, {evening = false}) {
+          add(day, ReminderKind.grade, text, evening: evening, goalId: g.id);
+        });
+      case GoalKind.thesis:
+        final defence = d.thesis.defence;
+        if (defence != null && d.thesis.grade == null) {
+          dated(defence, ReminderKind.datedGoal, goalId: g.id);
+        }
+      case GoalKind.book:
+        final start = g.start;
+        if (start != null) {
+          add(start.addDays(-15), ReminderKind.book, ReminderText.bookSoon, goalId: g.id);
+          add(start, ReminderKind.book, ReminderText.bookStarts, goalId: g.id);
+        }
+        if (due != null) {
+          add(due.addDays(-15), ReminderKind.book, ReminderText.bookEnding, goalId: g.id);
+        }
+      case GoalKind.photo || GoalKind.weight || GoalKind.job || GoalKind.percent || GoalKind.english:
+        if (due != null) dated(due, ReminderKind.datedGoal, goalId: g.id);
+      case GoalKind.habit || GoalKind.quarterly || GoalKind.monthlyRace:
+        break;
+    }
+  }
+
+  final today = Day.fromDateTime(now);
+  var report = (d.lastActivity ?? _yearStart).addDays(3);
+  if (report.isBefore(today)) {
+    report = report.addDays((today.differenceInDays(report) / 3).ceil() * 3);
+  }
+  for (; !report.isAfter(_yearEnd); report = report.addDays(3)) {
+    add(report, ReminderKind.report, ReminderText.report, evening: true);
+  }
+
+  for (var q = 1; q <= 4; q++) {
+    if (quarterDone(d, q)) continue;
+    add(Day.lastOfMonth(2027, q * 3), ReminderKind.quarter, ReminderText.quarterReview, evening: true);
+  }
+
+  for (var m = 1; m <= 12; m++) {
+    final last = Day.lastOfMonth(2027, m);
+    if (!d.weighIns.any((w) => w.day == last)) {
+      add(last, ReminderKind.weight, ReminderText.weightClose, evening: true);
+    }
+    if (!d.races.any((r) => r.day.year == 2027 && r.day.month == m)) {
+      add(Day(2027, m, 15), ReminderKind.race, ReminderText.raceMissing, evening: true);
+    }
+  }
+  for (final r in d.races.where((r) => r.photo == null)) {
+    dated(r.day, ReminderKind.race, name: r.name);
+  }
+
+  for (final i in d.interviews.where((i) => i.status == InterviewStatus.pending)) {
+    add(i.day.addDays(-1), ReminderKind.interview, ReminderText.interviewTomorrow, evening: true, name: i.company);
+    add(i.day, ReminderKind.interview, ReminderText.interviewToday, name: i.company);
+    add(i.day.addDays(15), ReminderKind.interview, ReminderText.interviewAnswer, evening: true, name: i.company);
+  }
+
+  for (var day = const Day(2027, 1, 3); !day.isAfter(_yearEnd); day = day.addDays(7)) {
+    add(day, ReminderKind.backup, ReminderText.backup, evening: true);
+  }
+
+  out.sort((a, b) => a.at.compareTo(b.at));
+  return out.take(maxReminders).toList();
+}
+
+/// Whether every question of a quarter has been answered.
+bool quarterDone(AppData d, int q) =>
+    d.goals
+        .where((g) => g.kind == GoalKind.quarterly)
+        .every((g) => d.quarterScores[g.id]?.containsKey(q) ?? false) &&
+    d.englishReviews.containsKey(q) &&
+    d.thesis.reviews.containsKey(q);
+
+void _grades(ExamRecord? r, Day? due, void Function(Day, ReminderText, {bool evening}) add) {
+  final stage = examStage(r);
+  if (stage == ExamStage.passed || stage == ExamStage.failed) return;
+  final resit = stage == ExamStage.resit ? r!.resitDate : null;
+  if (resit != null) {
+    add(resit.addDays(-15), ReminderText.halfMonthBefore);
+    add(resit, ReminderText.today);
+  }
+  if (r?.askAgainOn != null) {
+    add(r!.askAgainOn!, ReminderText.askGrade, evening: true);
+    return;
+  }
+  switch (stage) {
+    case ExamStage.exam:
+      if (due != null) add(due, ReminderText.askGrade, evening: true);
+    case ExamStage.resit:
+      if (resit != null) add(resit.addDays(3), ReminderText.askGrade, evening: true);
+    default:
+      for (var day = const Day(2027, 9, 30); !day.isAfter(const Day(2027, 10, 15)); day = day.addDays(3)) {
+        add(day, ReminderText.askGrade, evening: true);
+      }
+  }
+}
