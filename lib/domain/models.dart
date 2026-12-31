@@ -240,6 +240,8 @@ class WeighIn {
   Json toJson() => {'id': id, 'day': day.iso, 'kg': kg, 'reason': reason};
 }
 
+const exerciseKeys = ['legs', 'chest', 'triceps', 'biceps', 'shoulders', 'back', 'abs'];
+
 class DiaryEntry {
   const DiaryEntry({
     required this.id,
@@ -248,6 +250,7 @@ class DiaryEntry {
     this.text = '',
     this.cardio,
     this.minutes,
+    this.exercises = const [],
     this.clothingType,
     this.rating,
     this.photo,
@@ -260,6 +263,8 @@ class DiaryEntry {
         text: j['text'] as String,
         cardio: j['cardio'] as bool?,
         minutes: j['minutes'] as int?,
+        // Absent in records made before exercises could be chosen.
+        exercises: (j['exercises'] as List? ?? const []).cast<String>().toList(),
         clothingType: j['clothingType'] as String?,
         rating: j['rating'] as int?,
         photo: j['photo'] as String?,
@@ -270,7 +275,12 @@ class DiaryEntry {
   final DiaryType type;
   final String text;
   final bool? cardio;
+
+  /// Studied, or spent on cardio.
   final int? minutes;
+
+  /// Keys of [exerciseKeys].
+  final List<String> exercises;
   final String? clothingType;
   final int? rating;
   final String? photo;
@@ -282,6 +292,7 @@ class DiaryEntry {
         'text': text,
         'cardio': cardio,
         'minutes': minutes,
+        'exercises': exercises,
         'clothingType': clothingType,
         'rating': rating,
         'photo': photo,

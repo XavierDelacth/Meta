@@ -40,6 +40,7 @@ void main() {
         ]),
       );
       await openGoal(t, 'Perder 40 kg');
+      await tapText(t, 'Ver gráficos');
       expect(t.takeException(), isNull, reason: '$n');
     }
   });

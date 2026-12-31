@@ -286,6 +286,43 @@ class ChoiceField<T> extends StatelessWidget {
       );
 }
 
+/// Any number of [options] can be on at the same time.
+class MultiChoiceField extends StatelessWidget {
+  const MultiChoiceField({
+    super.key,
+    required this.label,
+    required this.options,
+    required this.values,
+    required this.onToggle,
+  });
+
+  final String label;
+  final Map<String, String> options;
+  final Set<String> values;
+  final ValueChanged<String> onToggle;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: context.text.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final o in options.entries)
+                FilterChip(
+                  label: Text(o.value),
+                  selected: values.contains(o.key),
+                  onSelected: (_) => onToggle(o.key),
+                ),
+            ],
+          ),
+        ],
+      );
+}
+
 /// Takes, shows, replaces or removes one photo. [target] names the form, so a
 /// photo survives if Android closes the app while the camera is open.
 class PhotoField extends StatefulWidget {

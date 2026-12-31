@@ -495,6 +495,85 @@ class L10nPt extends L10n {
   String get gymToday => 'Hoje fui ao ginásio';
 
   @override
+  String get charts => 'Gráficos';
+
+  @override
+  String get openCharts => 'Ver gráficos';
+
+  @override
+  String get exercises => 'O que treinaste?';
+
+  @override
+  String get exLegs => 'Perna';
+
+  @override
+  String get exChest => 'Peito';
+
+  @override
+  String get exTriceps => 'Tríceps';
+
+  @override
+  String get exBiceps => 'Bíceps';
+
+  @override
+  String get exShoulders => 'Ombro';
+
+  @override
+  String get exBack => 'Costas';
+
+  @override
+  String get exAbs => 'Abdómen';
+
+  @override
+  String get cardioTime => 'Quanto tempo?';
+
+  @override
+  String get customTime => 'Outro tempo';
+
+  @override
+  String get cardioError => 'Escreve os minutos de cardio.';
+
+  @override
+  String get chartWeight => 'Peso';
+
+  @override
+  String get chartGym => 'Dias de ginásio';
+
+  @override
+  String get chartCardio => 'Tempo de cardio';
+
+  @override
+  String get chartExercises => 'Exercícios mais feitos';
+
+  @override
+  String get noCardio => 'Ainda não há cardio com minutos registados.';
+
+  @override
+  String get noExercises =>
+      'Escolhe os exercícios quando registares o ginásio.';
+
+  @override
+  String cardioFor(String n) {
+    return 'cardio $n';
+  }
+
+  @override
+  String inYear(String n) {
+    return '$n em 2027';
+  }
+
+  @override
+  String daysCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get didCardio => 'Fizeste cardio?';
 
   @override

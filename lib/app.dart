@@ -9,6 +9,7 @@ import 'ui/common/themes.dart';
 import 'ui/common/widgets.dart';
 import 'ui/diary/diary_screen.dart';
 import 'ui/goals/goals_screen.dart';
+import 'ui/health/charts_page.dart';
 import 'ui/home/home_screen.dart';
 import 'ui/quarter/quarter_review_page.dart';
 import 'ui/settings/settings_page.dart';
@@ -182,6 +183,7 @@ class MoreScreen extends StatelessWidget {
             children: [
               for (final (icon, title, page) in [
                 (Icons.calendar_month_outlined, l.timeline, const TimelinePage()),
+                (Icons.bar_chart, l.charts, const ChartsPage()),
                 (Icons.emoji_events_outlined, l.balance, const BalancePage()),
                 (Icons.settings_outlined, l.settings, const SettingsPage()),
               ])

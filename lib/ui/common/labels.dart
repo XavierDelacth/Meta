@@ -95,3 +95,19 @@ Map<EnglishLevel, String> levelNames(L10n l) => {
       EnglishLevel.b1: 'B1',
       EnglishLevel.b2: 'B2',
     };
+
+Map<String, String> exerciseNames(L10n l) => {
+      'legs': l.exLegs,
+      'chest': l.exChest,
+      'triceps': l.exTriceps,
+      'biceps': l.exBiceps,
+      'shoulders': l.exShoulders,
+      'back': l.exBack,
+      'abs': l.exAbs,
+    };
+
+/// For example "45 min", "1 h" or "1 h 45 min".
+String duration(L10n l, int minutes) => [
+      if (minutes >= 60) '${minutes ~/ 60} h',
+      if (minutes < 60 || minutes % 60 > 0) l.minutesValue('${minutes % 60}'),
+    ].join(' ');

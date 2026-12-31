@@ -79,9 +79,9 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 ### Peso corporal e ginásio
 - No início de janeiro, insere-se o peso inicial. No último dia de cada mês, a app pergunta com quantos quilos o mês fechou. Pesagens extra são possíveis a qualquer momento.
 - Se o peso subir, regista-se na mesma, com um motivo opcional. A app mostra os quilos ganhos e quanto falta para voltar ao plano.
-- **Hoje fui ao ginásio:** regista o dia e pergunta logo **"Fizeste cardio?"** (sim ou não). Dias passados podem ser marcados.
+- **Hoje fui ao ginásio:** regista o dia e pergunta logo **"Fizeste cardio?"** (sim ou não). Podem escolher-se um ou mais grupos treinados (perna, peito, tríceps, bíceps, ombro, costas, abdómen) e os minutos de cardio (10, 20, 30, 40, 45, 1 h ou outro tempo). Dias passados podem ser marcados.
 - Calendário do mês com três estados: ginásio com cardio, ginásio sem cardio, sem ginásio. Mostra os totais de dias de ginásio e de cardio.
-- **Evolução:** gráfico do peso real contra o plano de 4 kg por mês, e gráfico mensal dos dias de ginásio e de cardio. Um resumo curto indica quilos perdidos ou ganhos no mês, total perdido e diferença para o plano.
+- **Gráficos (ecrã próprio):** minutos de cardio por mês, exercícios mais feitos no ano, gráfico do peso real contra o plano de 4 kg por mês, e gráfico mensal dos dias de ginásio e de cardio. Um resumo curto indica quilos perdidos ou ganhos no mês, total perdido e diferença para o plano.
 - Ginásio e cardio não dão pontos: os 17% medem os quilos perdidos. **[proposta]**
 - Progresso = kg perdidos na última pesagem ÷ 40, entre 0 e 100%. **[proposta]**
 - Marcos: 4 kg por mês, de janeiro a outubro. Os marcos orientam, não dão pontos à parte.

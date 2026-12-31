@@ -78,3 +78,24 @@ bool inQuarter(Day d, int quarter) => d.year == 2027 && d.quarter == quarter;
     byType: byType,
   );
 }
+
+Iterable<DiaryEntry> _gym(AppData d) =>
+    d.diary.where((e) => e.type == DiaryType.gym && e.day.year == 2027);
+
+int cardioMinutes(AppData d, int month) =>
+    _gym(d).where((e) => e.day.month == month).fold(0, (s, e) => s + (e.minutes ?? 0));
+
+/// Days each exercise was done in 2027, the most frequent first.
+List<(String, int)> exerciseDays(AppData d) {
+  final days = {for (final k in exerciseKeys) k: <Day>{}};
+  for (final e in _gym(d)) {
+    for (final x in e.exercises) {
+      days[x]?.add(e.day);
+    }
+  }
+  return [for (final e in days.entries) if (e.value.isNotEmpty) (e.key, e.value.length)]
+    ..sort((a, b) {
+      final byDays = b.$2.compareTo(a.$2);
+      return byDays != 0 ? byDays : exerciseKeys.indexOf(a.$1).compareTo(exerciseKeys.indexOf(b.$1));
+    });
+}

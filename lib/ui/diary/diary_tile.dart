@@ -24,8 +24,14 @@ class DiaryTile extends StatelessWidget {
       if (e.text.isNotEmpty) kind,
       if (e.clothingType != null) ?clothingNames(l)[e.clothingType],
       if (e.rating != null) l.outOfTen('${e.rating}'),
-      if (e.minutes != null) l.minutesValue('${e.minutes}'),
-      if (e.type == DiaryType.gym) (e.cardio ?? false) ? l.gymWithCardio : l.gymNoCardio,
+      if (e.type == DiaryType.gym) ...[
+        for (final x in e.exercises) ?exerciseNames(l)[x],
+        if (e.cardio ?? false)
+          e.minutes == null ? l.gymWithCardio : l.cardioFor(duration(l, e.minutes!))
+        else if (e.exercises.isEmpty)
+          l.gymNoCardio,
+      ] else if (e.minutes != null)
+        duration(l, e.minutes!),
     ];
     return PanelRow(
       title: e.text.isEmpty ? kind : e.text,

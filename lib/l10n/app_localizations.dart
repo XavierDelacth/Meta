@@ -880,6 +880,138 @@ abstract class L10n {
   /// **'Hoje fui ao ginásio'**
   String get gymToday;
 
+  /// No description provided for @charts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gráficos'**
+  String get charts;
+
+  /// No description provided for @openCharts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver gráficos'**
+  String get openCharts;
+
+  /// No description provided for @exercises.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que treinaste?'**
+  String get exercises;
+
+  /// No description provided for @exLegs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Perna'**
+  String get exLegs;
+
+  /// No description provided for @exChest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Peito'**
+  String get exChest;
+
+  /// No description provided for @exTriceps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tríceps'**
+  String get exTriceps;
+
+  /// No description provided for @exBiceps.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bíceps'**
+  String get exBiceps;
+
+  /// No description provided for @exShoulders.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ombro'**
+  String get exShoulders;
+
+  /// No description provided for @exBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Costas'**
+  String get exBack;
+
+  /// No description provided for @exAbs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abdómen'**
+  String get exAbs;
+
+  /// No description provided for @cardioTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quanto tempo?'**
+  String get cardioTime;
+
+  /// No description provided for @customTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Outro tempo'**
+  String get customTime;
+
+  /// No description provided for @cardioError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve os minutos de cardio.'**
+  String get cardioError;
+
+  /// No description provided for @chartWeight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Peso'**
+  String get chartWeight;
+
+  /// No description provided for @chartGym.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dias de ginásio'**
+  String get chartGym;
+
+  /// No description provided for @chartCardio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo de cardio'**
+  String get chartCardio;
+
+  /// No description provided for @chartExercises.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exercícios mais feitos'**
+  String get chartExercises;
+
+  /// No description provided for @noCardio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não há cardio com minutos registados.'**
+  String get noCardio;
+
+  /// No description provided for @noExercises.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolhe os exercícios quando registares o ginásio.'**
+  String get noExercises;
+
+  /// No description provided for @cardioFor.
+  ///
+  /// In pt, this message translates to:
+  /// **'cardio {n}'**
+  String cardioFor(String n);
+
+  /// No description provided for @inYear.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} em 2027'**
+  String inYear(String n);
+
+  /// No description provided for @daysCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{1 dia} other{{n} dias}}'**
+  String daysCount(int n);
+
   /// No description provided for @didCardio.
   ///
   /// In pt, this message translates to:

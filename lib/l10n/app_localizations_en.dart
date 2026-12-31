@@ -495,6 +495,84 @@ class L10nEn extends L10n {
   String get gymToday => 'I went to the gym today';
 
   @override
+  String get charts => 'Charts';
+
+  @override
+  String get openCharts => 'See charts';
+
+  @override
+  String get exercises => 'What did you train?';
+
+  @override
+  String get exLegs => 'Legs';
+
+  @override
+  String get exChest => 'Chest';
+
+  @override
+  String get exTriceps => 'Triceps';
+
+  @override
+  String get exBiceps => 'Biceps';
+
+  @override
+  String get exShoulders => 'Shoulders';
+
+  @override
+  String get exBack => 'Back';
+
+  @override
+  String get exAbs => 'Abs';
+
+  @override
+  String get cardioTime => 'How long?';
+
+  @override
+  String get customTime => 'Other time';
+
+  @override
+  String get cardioError => 'Enter the cardio minutes.';
+
+  @override
+  String get chartWeight => 'Weight';
+
+  @override
+  String get chartGym => 'Gym days';
+
+  @override
+  String get chartCardio => 'Cardio time';
+
+  @override
+  String get chartExercises => 'Most trained';
+
+  @override
+  String get noCardio => 'No cardio minutes recorded yet.';
+
+  @override
+  String get noExercises => 'Pick the exercises when you record the gym.';
+
+  @override
+  String cardioFor(String n) {
+    return 'cardio $n';
+  }
+
+  @override
+  String inYear(String n) {
+    return '$n in 2027';
+  }
+
+  @override
+  String daysCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get didCardio => 'Did you do cardio?';
 
   @override

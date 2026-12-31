@@ -7,6 +7,7 @@ import '../../domain/insights.dart';
 import '../../domain/models.dart';
 import '../../domain/pace.dart';
 import '../common/format.dart';
+import '../common/labels.dart';
 import '../common/scope.dart';
 import '../common/themes.dart';
 
@@ -89,7 +90,7 @@ class _WeightChartState extends State<WeightChart> {
               onTapDown: (e) => pick(e.localPosition),
               onHorizontalDragUpdate: (e) => pick(e.localPosition),
               child: Semantics(
-                label: l.evolution,
+                label: l.chartWeight,
                 child: CustomPaint(
                   size: size,
                   painter: _WeightPainter(
@@ -201,6 +202,7 @@ class GymChart extends StatelessWidget {
     final l = context.l;
     final lang = context.lang;
     final months = [for (var m = 1; m <= 12; m++) gymTotals(data, m)];
+    final colors = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -211,7 +213,13 @@ class GymChart extends StatelessWidget {
           ].join(' '),
           child: CustomPaint(
             size: const Size(double.infinity, 170),
-            painter: _GymPainter(months, context.colors, context.text.labelSmall!, lang),
+            painter: _MonthBars(
+              [for (final t in months) [(t.gym, colors.track), (t.cardio, colors.accent)]],
+              10,
+              colors,
+              context.text.labelSmall!,
+              lang,
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -224,45 +232,125 @@ class GymChart extends StatelessWidget {
   }
 }
 
-class _GymPainter extends CustomPainter {
-  _GymPainter(this.months, this.c, this.style, this.lang);
+/// Minutes of cardio in each month.
+class CardioChart extends StatelessWidget {
+  const CardioChart(this.data, {super.key});
 
-  final List<({int gym, int cardio})> months;
+  final AppData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = context.lang;
+    final months = [for (var m = 1; m <= 12; m++) cardioMinutes(data, m)];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.inYear(duration(l, months.fold(0, (a, b) => a + b))), style: context.text.titleLarge),
+        const SizedBox(height: 6),
+        Semantics(
+          label: [
+            for (final (i, m) in months.indexed)
+              if (m > 0) '${fmtMonth(i + 1, lang)}: ${duration(l, m)}.',
+          ].join(' '),
+          child: CustomPaint(
+            size: const Size(double.infinity, 170),
+            painter: _MonthBars(
+              [for (final m in months) [(m, context.colors.accent)]],
+              60,
+              context.colors,
+              context.text.labelSmall!,
+              lang,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        ChartLegend([(context.colors.accent, l.minutes, false)]),
+      ],
+    );
+  }
+}
+
+/// How many days each exercise was done, as ranked bars.
+class ExerciseChart extends StatelessWidget {
+  const ExerciseChart(this.ranked, {super.key});
+
+  final List<(String, int)> ranked;
+
+  @override
+  Widget build(BuildContext context) {
+    final names = exerciseNames(context.l);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, (key, days)) in ranked.indexed) ...[
+          if (i > 0) const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(child: Text(names[key]!, style: context.text.titleSmall)),
+              Text(context.l.daysCount(days), style: context.text.titleSmall),
+            ],
+          ),
+          const SizedBox(height: 4),
+          FractionallySizedBox(
+            alignment: Alignment.centerLeft,
+            widthFactor: days / ranked.first.$2,
+            child: Container(
+              height: 12,
+              decoration: BoxDecoration(
+                color: context.colors.track,
+                borderRadius: const BorderRadius.horizontal(right: Radius.circular(4)),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Twelve months with one bar per series. [least] keeps small values small.
+class _MonthBars extends CustomPainter {
+  _MonthBars(this.months, this.least, this.c, this.style, this.lang);
+
+  final List<List<(int, Color)>> months;
+  final int least;
   final Palette c;
   final TextStyle style;
   final String lang;
 
   @override
   void paint(Canvas canvas, Size s) {
-    const top = 18.0, bottom = 20.0;
+    const top = 18.0, bottom = 20.0, gap = 2.0;
     final base = s.height - bottom;
     final slot = s.width / 12;
-    final bar = math.min(10.0, (slot - 6) / 2);
-    final most = math.max(10, months.fold(0, (a, m) => math.max(a, m.gym)));
-    void draw(double x, int v, Color color) {
-      if (v == 0) return;
-      final h = (base - top) * v / most;
-      canvas.drawRRect(
-        RRect.fromRectAndCorners(
-          Rect.fromLTWH(x, base - h, bar, h),
-          topLeft: const Radius.circular(4),
-          topRight: const Radius.circular(4),
-        ),
-        Paint()..color = color,
-      );
-      _write(canvas, '$v', style.copyWith(color: c.ink, fontSize: 11), Offset(x + bar / 2, base - h - 8), center: true);
-    }
-
+    final most = [least, for (final m in months) for (final b in m) b.$1].reduce(math.max);
     canvas.drawLine(Offset(0, base), Offset(s.width, base), Paint()..color = c.line);
-    for (final (i, m) in months.indexed) {
+    for (final (i, bars) in months.indexed) {
       final mid = slot * (i + .5);
-      draw(mid - bar - 1, m.gym, c.track);
-      draw(mid + 1, m.cardio, c.accent);
-      _write(canvas, fmtMonthShort(i + 1, lang).substring(0, 1).toUpperCase(),
-          style.copyWith(color: c.muted), Offset(mid, base + 11), center: true);
+      final width = bars.length == 1 ? math.min(16.0, slot - 8) : math.min(10.0, (slot - 6) / bars.length);
+      var x = mid - (width * bars.length + gap * (bars.length - 1)) / 2;
+      for (final (value, color) in bars) {
+        if (value > 0) {
+          final h = (base - top) * value / most;
+          canvas.drawRRect(
+            RRect.fromRectAndCorners(
+              Rect.fromLTWH(x, base - h, width, h),
+              topLeft: const Radius.circular(4),
+              topRight: const Radius.circular(4),
+            ),
+            Paint()..color = color,
+          );
+          _write(canvas, '$value', style.copyWith(color: c.ink, fontSize: 11), Offset(x + width / 2, base - h - 8),
+              center: true);
+        }
+        x += width + gap;
+      }
+      _write(canvas, fmtMonthShort(i + 1, lang).substring(0, 1).toUpperCase(), style.copyWith(color: c.muted),
+          Offset(mid, base + 11), center: true);
     }
   }
 
   @override
-  bool shouldRepaint(_GymPainter o) => true;
+  bool shouldRepaint(_MonthBars o) => true;
 }
