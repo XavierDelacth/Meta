@@ -29,6 +29,11 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // The release check crashes on image_picker's own code under this JDK.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
