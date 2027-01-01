@@ -1390,5 +1390,187 @@ class L10nPt extends L10n {
   }
 
   @override
+  String get challenges => 'Desafios';
+
+  @override
+  String get challengesIntro =>
+      'Escolhe algo para cumprires todos os dias durante um tempo. Às 21h a app pergunta se cumpriste. Não dá pontos.';
+
+  @override
+  String get newChallenge => 'Novo desafio';
+
+  @override
+  String get noChallenges =>
+      'Ainda não tens desafios. Por exemplo: 30 dias sem açúcar.';
+
+  @override
+  String get challengesOver => 'Terminados';
+
+  @override
+  String get challengeName => 'O que queres cumprir?';
+
+  @override
+  String get challengeNameHelp => 'Por exemplo: não comer açúcar';
+
+  @override
+  String get challengeNameError => 'Escreve o nome do desafio.';
+
+  @override
+  String get challengeLength => 'Duração';
+
+  @override
+  String get challengeByDays => 'Número de dias';
+
+  @override
+  String get challengeByDate => 'Até uma data';
+
+  @override
+  String get challengeHowMany => 'Quantos dias?';
+
+  @override
+  String get challengeDaysError => 'Escreve quantos dias, a partir de 1.';
+
+  @override
+  String get challengeEnd => 'Fim';
+
+  @override
+  String get challengeEndError =>
+      'O desafio tem de acabar até 31 de dezembro de 2027.';
+
+  @override
+  String challengeEnds(String day) {
+    return 'Acaba a $day';
+  }
+
+  @override
+  String challengeStarts(String day) {
+    return 'Começa a $day';
+  }
+
+  @override
+  String challengePeriod(String from, String to) {
+    return 'De $from a $to';
+  }
+
+  @override
+  String challengeDay(int n, int total) {
+    return 'Dia $n de $total';
+  }
+
+  @override
+  String challengeKeptOf(int n, int total) {
+    return 'Cumpriste $n de $total dias';
+  }
+
+  @override
+  String challengeToAnswer(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Falta responder a $n dias',
+      one: 'Falta responder a 1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String challengeBest(String days) {
+    return 'Melhor sequência: $days';
+  }
+
+  @override
+  String get challengeToday => 'Hoje cumpriste?';
+
+  @override
+  String get challengeYesterday => 'Ontem cumpriste?';
+
+  @override
+  String get challengeThatDay => 'Cumpriste neste dia?';
+
+  @override
+  String get challengeAnswerError => 'Escolhe Sim ou Não.';
+
+  @override
+  String get challengeDays => 'Dia a dia';
+
+  @override
+  String get challengeOutside => 'Fora do desafio';
+
+  @override
+  String get challengeNoAnswer => 'Sem resposta';
+
+  @override
+  String get challengeCalendarHelp =>
+      'Toca num dia para responder ou corrigir.';
+
+  @override
+  String get challengeKept => 'Cumpriste o desafio!';
+
+  @override
+  String get challengeMissed => 'Não cumpriste todos os dias';
+
+  @override
+  String get challengeContinue => 'Queres continuar?';
+
+  @override
+  String challengeMoreDays(int n) {
+    return '+$n dias';
+  }
+
+  @override
+  String get challengeMoreMonth => '+1 mês';
+
+  @override
+  String get challengePickDate => 'Escolher data';
+
+  @override
+  String get kChallenge => 'Desafios, às 21:00';
+
+  @override
+  String nChallengeAskTitle(String name) {
+    return 'Cumpriste hoje? $name';
+  }
+
+  @override
+  String get nChallengeAskBody =>
+      'Responde Sim ou Não para registar a sequência.';
+
+  @override
+  String nChallengeKeptTitle(String name) {
+    return 'Conseguiste: $name';
+  }
+
+  @override
+  String nChallengeKeptBody(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Cumpriste os $n dias.',
+      one: 'Cumpriste o dia.',
+    );
+    return '$_temp0 Queres continuar por mais tempo?';
+  }
+
+  @override
+  String nChallengeMissedTitle(String name) {
+    return 'Terminou, mas não cumpriste tudo: $name';
+  }
+
+  @override
+  String nChallengeMissedBody(int n, int total) {
+    return 'Cumpriste $n de $total dias. Queres continuar por mais tempo?';
+  }
+
+  @override
+  String nChallengeOpenTitle(String name) {
+    return 'Terminou: $name';
+  }
+
+  @override
+  String nChallengeOpenBody(String days) {
+    return 'Falta responder a $days para saberes o resultado.';
+  }
+
+  @override
   String get channelName => 'Lembretes';
 }

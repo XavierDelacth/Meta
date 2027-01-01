@@ -2452,6 +2452,276 @@ abstract class L10n {
   /// **'{n} L'**
   String litres(String n);
 
+  /// No description provided for @challenges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desafios'**
+  String get challenges;
+
+  /// No description provided for @challengesIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolhe algo para cumprires todos os dias durante um tempo. Às 21h a app pergunta se cumpriste. Não dá pontos.'**
+  String get challengesIntro;
+
+  /// No description provided for @newChallenge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo desafio'**
+  String get newChallenge;
+
+  /// No description provided for @noChallenges.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não tens desafios. Por exemplo: 30 dias sem açúcar.'**
+  String get noChallenges;
+
+  /// No description provided for @challengesOver.
+  ///
+  /// In pt, this message translates to:
+  /// **'Terminados'**
+  String get challengesOver;
+
+  /// No description provided for @challengeName.
+  ///
+  /// In pt, this message translates to:
+  /// **'O que queres cumprir?'**
+  String get challengeName;
+
+  /// No description provided for @challengeNameHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por exemplo: não comer açúcar'**
+  String get challengeNameHelp;
+
+  /// No description provided for @challengeNameError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve o nome do desafio.'**
+  String get challengeNameError;
+
+  /// No description provided for @challengeLength.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração'**
+  String get challengeLength;
+
+  /// No description provided for @challengeByDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'Número de dias'**
+  String get challengeByDays;
+
+  /// No description provided for @challengeByDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Até uma data'**
+  String get challengeByDate;
+
+  /// No description provided for @challengeHowMany.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quantos dias?'**
+  String get challengeHowMany;
+
+  /// No description provided for @challengeDaysError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve quantos dias, a partir de 1.'**
+  String get challengeDaysError;
+
+  /// No description provided for @challengeEnd.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fim'**
+  String get challengeEnd;
+
+  /// No description provided for @challengeEndError.
+  ///
+  /// In pt, this message translates to:
+  /// **'O desafio tem de acabar até 31 de dezembro de 2027.'**
+  String get challengeEndError;
+
+  /// No description provided for @challengeEnds.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acaba a {day}'**
+  String challengeEnds(String day);
+
+  /// No description provided for @challengeStarts.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começa a {day}'**
+  String challengeStarts(String day);
+
+  /// No description provided for @challengePeriod.
+  ///
+  /// In pt, this message translates to:
+  /// **'De {from} a {to}'**
+  String challengePeriod(String from, String to);
+
+  /// No description provided for @challengeDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia {n} de {total}'**
+  String challengeDay(int n, int total);
+
+  /// No description provided for @challengeKeptOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumpriste {n} de {total} dias'**
+  String challengeKeptOf(int n, int total);
+
+  /// No description provided for @challengeToAnswer.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Falta responder a 1 dia} other{Falta responder a {n} dias}}'**
+  String challengeToAnswer(int n);
+
+  /// No description provided for @challengeBest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor sequência: {days}'**
+  String challengeBest(String days);
+
+  /// No description provided for @challengeToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje cumpriste?'**
+  String get challengeToday;
+
+  /// No description provided for @challengeYesterday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ontem cumpriste?'**
+  String get challengeYesterday;
+
+  /// No description provided for @challengeThatDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumpriste neste dia?'**
+  String get challengeThatDay;
+
+  /// No description provided for @challengeAnswerError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolhe Sim ou Não.'**
+  String get challengeAnswerError;
+
+  /// No description provided for @challengeDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dia a dia'**
+  String get challengeDays;
+
+  /// No description provided for @challengeOutside.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora do desafio'**
+  String get challengeOutside;
+
+  /// No description provided for @challengeNoAnswer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem resposta'**
+  String get challengeNoAnswer;
+
+  /// No description provided for @challengeCalendarHelp.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toca num dia para responder ou corrigir.'**
+  String get challengeCalendarHelp;
+
+  /// No description provided for @challengeKept.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumpriste o desafio!'**
+  String get challengeKept;
+
+  /// No description provided for @challengeMissed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não cumpriste todos os dias'**
+  String get challengeMissed;
+
+  /// No description provided for @challengeContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Queres continuar?'**
+  String get challengeContinue;
+
+  /// No description provided for @challengeMoreDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'+{n} dias'**
+  String challengeMoreDays(int n);
+
+  /// No description provided for @challengeMoreMonth.
+  ///
+  /// In pt, this message translates to:
+  /// **'+1 mês'**
+  String get challengeMoreMonth;
+
+  /// No description provided for @challengePickDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher data'**
+  String get challengePickDate;
+
+  /// No description provided for @kChallenge.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desafios, às 21:00'**
+  String get kChallenge;
+
+  /// No description provided for @nChallengeAskTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumpriste hoje? {name}'**
+  String nChallengeAskTitle(String name);
+
+  /// No description provided for @nChallengeAskBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Responde Sim ou Não para registar a sequência.'**
+  String get nChallengeAskBody;
+
+  /// No description provided for @nChallengeKeptTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conseguiste: {name}'**
+  String nChallengeKeptTitle(String name);
+
+  /// No description provided for @nChallengeKeptBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n, plural, =1{Cumpriste o dia.} other{Cumpriste os {n} dias.}} Queres continuar por mais tempo?'**
+  String nChallengeKeptBody(int n);
+
+  /// No description provided for @nChallengeMissedTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Terminou, mas não cumpriste tudo: {name}'**
+  String nChallengeMissedTitle(String name);
+
+  /// No description provided for @nChallengeMissedBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cumpriste {n} de {total} dias. Queres continuar por mais tempo?'**
+  String nChallengeMissedBody(int n, int total);
+
+  /// No description provided for @nChallengeOpenTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Terminou: {name}'**
+  String nChallengeOpenTitle(String name);
+
+  /// No description provided for @nChallengeOpenBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falta responder a {days} para saberes o resultado.'**
+  String nChallengeOpenBody(String days);
+
   /// No description provided for @channelName.
   ///
   /// In pt, this message translates to:

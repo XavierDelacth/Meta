@@ -1,3 +1,4 @@
+import 'challenges.dart';
 import 'day.dart';
 import 'models.dart';
 import 'progress.dart';
@@ -5,11 +6,11 @@ import 'progress.dart';
 enum ReminderText {
   monthBefore, halfMonthBefore, today, bookSoon, bookStarts, bookEnding, askGrade, report,
   quarterReview, weightClose, raceMissing, interviewTomorrow, interviewToday, interviewAnswer,
-  backup, waterMissing,
+  backup, waterMissing, challengeAsk, challengeKept, challengeMissed, challengeOpen,
 }
 
 class Reminder {
-  const Reminder({required this.at, required this.kind, required this.text, this.goalId, this.name});
+  const Reminder({required this.at, required this.kind, required this.text, this.goalId, this.name, this.challenge});
 
   final DateTime at;
   final ReminderKind kind;
@@ -18,6 +19,7 @@ class Reminder {
 
   /// Race or company name, exactly as typed. Shown instead of the goal's.
   final String? name;
+  final Challenge? challenge;
 }
 
 /// Android phones refuse more than about 500 pending alarms per app.
@@ -25,7 +27,7 @@ const maxReminders = 450;
 
 /// Renewed at every opening and every record, so there is no need for the
 /// whole year, which would not fit with the others.
-const waterDaysAhead = 60;
+const dailyDaysAhead = 60;
 const _yearStart = Day(2027, 1, 1);
 const _yearEnd = Day(2027, 12, 31);
 
@@ -125,10 +127,44 @@ List<Reminder> buildReminders(AppData d, DateTime now) {
     add(day, ReminderKind.backup, ReminderText.backup, evening: true);
   }
 
-  int byTime(Reminder a, Reminder b) => a.at.compareTo(b.at);
-  out.sort(byTime);
+  if (!s.disabledReminders.contains(ReminderKind.challenge)) {
+    for (final c in d.challenges) {
+      // The morning after the last day, even if that is already 2028.
+      final at = c.end.addDays(1).at(s.morningHour, s.morningMinute);
+      if (!at.isAfter(now)) continue;
+      final text = switch (challengeResult(c)) {
+        ChallengeState.kept => ReminderText.challengeKept,
+        ChallengeState.missed => ReminderText.challengeMissed,
+        _ => ReminderText.challengeOpen,
+      };
+      out.add(Reminder(at: at, kind: ReminderKind.challenge, text: text, name: c.name, challenge: c));
+    }
+  }
+
+  out.sort(_byTime);
   final kept = out.take(maxReminders).toList();
-  return (kept..addAll(_water(d, now).take(maxReminders - kept.length)))..sort(byTime);
+  return (kept..addAll(_daily(d, now).take(maxReminders - kept.length)))..sort(_byTime);
+}
+
+int _byTime(Reminder a, Reminder b) => a.at.compareTo(b.at);
+
+/// The questions of each coming day, the nearest first.
+List<Reminder> _daily(AppData d, DateTime now) =>
+    [..._water(d, now), for (final c in d.challenges) ..._questions(d, c, now)]..sort(_byTime);
+
+/// 21:00 of each day of a challenge with no answer.
+Iterable<Reminder> _questions(AppData d, Challenge c, DateTime now) sync* {
+  if (d.settings.disabledReminders.contains(ReminderKind.challenge)) return;
+  final today = Day.fromDateTime(now);
+  final first = today.isBefore(c.start) ? c.start : today;
+  for (var i = 0; i < dailyDaysAhead; i++) {
+    final day = first.addDays(i);
+    if (day.isAfter(c.end)) return;
+    final at = day.at(21, 0);
+    if (c.answers.containsKey(day) || !at.isAfter(now)) continue;
+    yield Reminder(
+        at: at, kind: ReminderKind.challenge, text: ReminderText.challengeAsk, name: c.name, challenge: c);
+  }
 }
 
 /// 20:30 of each coming day with no water recorded.
@@ -136,7 +172,7 @@ Iterable<Reminder> _water(AppData d, DateTime now) sync* {
   if (d.settings.disabledReminders.contains(ReminderKind.water)) return;
   final today = Day.fromDateTime(now);
   final first = today.isBefore(_yearStart) ? _yearStart : today;
-  for (var i = 0; i < waterDaysAhead; i++) {
+  for (var i = 0; i < dailyDaysAhead; i++) {
     final day = first.addDays(i);
     if (day.isAfter(_yearEnd)) return;
     final at = day.at(20, 30);

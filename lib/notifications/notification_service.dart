@@ -52,4 +52,4 @@ class NotificationService {
 }
 
 /// Read back by the app when the notification is tapped.
-String payloadFor(Reminder r) => [r.text.name, r.goalId ?? ''].join('|');
+String payloadFor(Reminder r) => [r.text.name, r.challenge?.id ?? r.goalId ?? ''].join('|');

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/json_store.dart';
 import '../data/photo_store.dart';
+import '../domain/challenges.dart';
 import '../domain/day.dart';
 import '../domain/models.dart';
 import '../domain/progress.dart';
@@ -242,6 +243,33 @@ class AppStore extends ChangeNotifier {
     final water = {..._data.water};
     ml == 0 ? water.remove(day) : water[day] = ml;
     _set(_data.copyWith(water: water));
+  }
+
+  // Challenges. Like water, they do not silence the report reminder.
+
+  void saveChallenge(Challenge c) {
+    _open();
+    _check(c.name.trim().isNotEmpty, 'name');
+    _check(c.start.year == 2027 && !c.end.isBefore(c.start) && !c.end.isAfter(challengeLastDay), 'period');
+    _set(_data.copyWith(challenges: _put(_data.challenges, c, (x) => x.id == c.id)));
+  }
+
+  /// Null takes the answer back.
+  void answerChallenge(String id, Day day, bool? kept) {
+    _past(day);
+    final c = _data.challenges.firstWhere((x) => x.id == id);
+    _check(c.includes(day), 'period');
+    final answers = {...c.answers};
+    kept == null ? answers.remove(day) : answers[day] = kept;
+    saveChallenge(c.copyWith(answers: answers));
+  }
+
+  void extendChallenge(String id, Day end) =>
+      saveChallenge(_data.challenges.firstWhere((x) => x.id == id).copyWith(end: end));
+
+  void deleteChallenge(String id) {
+    _open();
+    _set(_data.copyWith(challenges: [..._data.challenges]..removeWhere((x) => x.id == id)));
   }
 
   // Diary

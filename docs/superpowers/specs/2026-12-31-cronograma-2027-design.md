@@ -136,6 +136,14 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 - Secção em Mais para o que foi conseguido fora das metas. Não dá pontos nem gera avisos.
 - Nome, dia (até hoje) e foto são obrigatórios; local e descrição são opcionais. Ficam das mais recentes para as mais antigas e podem ser editadas ou apagadas.
 
+### Desafios
+- Secção em Mais para algo a cumprir todos os dias durante um tempo (por exemplo, não comer açúcar). Não dá pontos e não adia o lembrete do relatório.
+- Nome, dia de início e duração: número de dias ou data final, até 31/12/2027.
+- Cada dia tem resposta Sim ou Não. Um Não quebra a sequência, mas o desafio continua. Dias passados podem ser respondidos ou corrigidos no calendário.
+- No fim: cumprido se todos os dias foram Sim; caso contrário mostra quantos foram. Com dias por responder, o resultado espera.
+- Depois de terminar, pode continuar por mais 7 dias, 15 dias, 1 mês ou até uma data. As respostas mantêm-se e o resultado conta todo o período.
+- Os desafios a decorrer, e os terminados há menos de uma semana, aparecem no Início.
+
 ### Restantes
 
 | Meta | Progresso |
@@ -183,6 +191,8 @@ Locais: agendadas no telemóvel, sem internet.
 | Entrevistas | 1 dia antes, no dia, e 15 dias depois se continuar pendente |
 | Cópia de segurança | Todos os domingos |
 | Água | Todos os dias às 20h30 (hora fixa), se não houver registo nesse dia. Marcado para os 60 dias seguintes e renovado sempre que se abre a app |
+| Desafio, pergunta do dia | Todos os dias do período às 21h (hora fixa), se ainda não houver resposta. Marcado como o da água |
+| Desafio, resultado | Na manhã seguinte ao último dia |
 
 - Registar algo adia o lembrete do relatório para 3 dias depois.
 - Mudar ou apagar uma data atualiza os avisos. Datas já passadas não geram avisos.

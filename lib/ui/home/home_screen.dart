@@ -7,6 +7,7 @@ import '../../domain/models.dart';
 import '../../domain/pace.dart';
 import '../../domain/progress.dart';
 import '../../domain/requests.dart';
+import '../challenges/challenges_page.dart';
 import '../common/format.dart';
 import '../common/navigation.dart';
 import '../common/scope.dart';
@@ -24,6 +25,11 @@ class HomeScreen extends StatelessWidget {
     final d = context.data;
     final today = context.today;
     final requests = context.store.readOnly ? const <PendingRequest>[] : pendingRequests(d, today);
+    // A finished one stays a week, for its result and for more time.
+    final challenges = [
+      for (final c in d.challenges)
+        if (!today.isBefore(c.start) && !today.isAfter(c.end.addDays(7))) c,
+    ];
     final next = upcoming(d, today).take(5).toList();
     return Scaffold(
       body: SafeArea(
@@ -44,6 +50,10 @@ class HomeScreen extends StatelessWidget {
             ],
             SectionTitle(l.today),
             _Habits(today),
+            if (challenges.isNotEmpty) ...[
+              SectionTitle(l.challenges),
+              Panel(children: [for (final c in challenges) ChallengeRow(c)]),
+            ],
             SectionTitle(l.nextUp),
             Panel(
               children: [

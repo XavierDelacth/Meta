@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import '../domain/challenges.dart';
 import '../domain/day.dart';
 import '../domain/models.dart';
 import '../domain/reminders.dart';
@@ -39,6 +40,19 @@ String goalTitle(Goal g, String language) =>
     ReminderText.interviewAnswer => (title: l.nIvAnswerTitle(name), body: l.nIvAnswerBody),
     ReminderText.backup => (title: l.nBackupTitle, body: l.nBackupBody),
     ReminderText.waterMissing => (title: l.nWaterTitle, body: l.nWaterBody),
+    ReminderText.challengeAsk => (title: l.nChallengeAskTitle(name), body: l.nChallengeAskBody),
+    ReminderText.challengeKept => (
+        title: l.nChallengeKeptTitle(name),
+        body: l.nChallengeKeptBody(r.challenge!.days)
+      ),
+    ReminderText.challengeMissed => (
+        title: l.nChallengeMissedTitle(name),
+        body: l.nChallengeMissedBody(keptDays(r.challenge!), r.challenge!.days)
+      ),
+    ReminderText.challengeOpen => (
+        title: l.nChallengeOpenTitle(name),
+        body: l.nChallengeOpenBody(l.daysCount(unansweredDays(r.challenge!)))
+      ),
   };
 }
 

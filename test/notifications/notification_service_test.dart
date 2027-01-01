@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:minha_app/domain/day.dart';
 import 'package:minha_app/domain/models.dart';
 import 'package:minha_app/domain/reminders.dart';
 import 'package:minha_app/domain/seed.dart';
@@ -72,7 +73,8 @@ void main() {
       final d = seedData().copyWith(settings: Settings(language: lang));
       for (final t in ReminderText.values) {
         final c = reminderCopy(
-          Reminder(at: DateTime(2027, 5, 11, 8), kind: ReminderKind.datedGoal, text: t, goalId: 'angotic'), d);
+          Reminder(at: DateTime(2027, 5, 11, 8), kind: ReminderKind.datedGoal, text: t, goalId: 'angotic',
+              challenge: const Challenge(id: 'c', name: 'x', start: Day(2027, 5, 1), end: Day(2027, 5, 9))), d);
         expect(c.title, isNotEmpty);
         expect(c.body, isNotEmpty);
       }

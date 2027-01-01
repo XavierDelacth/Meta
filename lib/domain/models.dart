@@ -12,7 +12,7 @@ enum EnglishLevel { a0, a1, a2, b1, b2 }
 
 enum InterviewStatus { pending, accepted, rejected }
 
-enum ReminderKind { datedGoal, book, grade, report, quarter, weight, race, interview, backup, water }
+enum ReminderKind { datedGoal, book, grade, report, quarter, weight, race, interview, backup, water, challenge }
 
 /// The most water one day can hold, so a slip of the finger is caught.
 const maxWaterMl = 20000;
@@ -505,6 +505,48 @@ class Achievement {
       };
 }
 
+/// Something to keep doing, or not doing, every day from [start] to [end].
+class Challenge {
+  const Challenge({
+    required this.id,
+    required this.name,
+    required this.start,
+    required this.end,
+    this.answers = const {},
+  });
+
+  factory Challenge.fromJson(Json j) => Challenge(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        start: _day(j['start'])!,
+        end: _day(j['end'])!,
+        answers: {for (final e in _map(j['answers'], (v) => v as bool).entries) _day(e.key)!: e.value},
+      );
+
+  final String id;
+  final String name;
+  final Day start;
+  final Day end;
+
+  /// Whether each day was kept. A day without an answer is absent; answers
+  /// outside the period stay, in case the dates are changed back.
+  final Map<Day, bool> answers;
+
+  int get days => end.differenceInDays(start) + 1;
+  bool includes(Day d) => !d.isBefore(start) && !d.isAfter(end);
+
+  Challenge copyWith({Day? end, Map<Day, bool>? answers}) =>
+      Challenge(id: id, name: name, start: start, end: end ?? this.end, answers: answers ?? this.answers);
+
+  Json toJson() => {
+        'id': id,
+        'name': name,
+        'start': start.iso,
+        'end': end.iso,
+        'answers': {for (final e in answers.entries) e.key.iso: e.value},
+      };
+}
+
 class BookProgress {
   const BookProgress({required this.read, required this.total});
 
@@ -632,6 +674,7 @@ class AppData {
     this.races = const [],
     this.achievements = const [],
     this.water = const {},
+    this.challenges = const [],
     this.percents = const {},
     this.books = const {},
     this.completions = const {},
@@ -668,6 +711,7 @@ class AppData {
         // Came later, so older data does not have it.
         achievements: _list(j['achievements'] ?? const [], Achievement.fromJson),
         water: {for (final e in _map(j['water'] ?? const {}, (v) => v as int).entries) _day(e.key)!: e.value},
+        challenges: _list(j['challenges'] ?? const [], Challenge.fromJson),
         percents: _map(j['percents'], (v) => v as int),
         books: _map(j['books'], (v) => BookProgress.fromJson(_obj(v))),
         completions: _map(j['completions'], (v) => Completion.fromJson(_obj(v))),
@@ -704,6 +748,7 @@ class AppData {
 
   /// Millilitres drunk on each day. A day without a record is absent.
   final Map<Day, int> water;
+  final List<Challenge> challenges;
   final Map<String, int> percents;
   final Map<String, BookProgress> books;
   final Map<String, Completion> completions;
@@ -738,6 +783,7 @@ class AppData {
     List<Race>? races,
     List<Achievement>? achievements,
     Map<Day, int>? water,
+    List<Challenge>? challenges,
     Map<String, int>? percents,
     Map<String, BookProgress>? books,
     Map<String, Completion>? completions,
@@ -760,6 +806,7 @@ class AppData {
         races: races ?? this.races,
         achievements: achievements ?? this.achievements,
         water: water ?? this.water,
+        challenges: challenges ?? this.challenges,
         percents: percents ?? this.percents,
         books: books ?? this.books,
         completions: completions ?? this.completions,
@@ -790,6 +837,7 @@ class AppData {
         'interviews': [for (final i in interviews) i.toJson()],
         'races': [for (final r in races) r.toJson()],
         'achievements': [for (final a in achievements) a.toJson()],
+        'challenges': [for (final c in challenges) c.toJson()],
         'water': {for (final e in water.entries) e.key.iso: e.value},
         'percents': percents,
         'books': {for (final e in books.entries) e.key: e.value.toJson()},

@@ -4,6 +4,7 @@ import 'l10n/app_localizations.dart';
 import 'state/app_store.dart';
 import 'ui/achievements/achievements_page.dart';
 import 'ui/balance/balance_page.dart';
+import 'ui/challenges/challenges_page.dart';
 import 'ui/common/forms.dart';
 import 'ui/common/navigation.dart';
 import 'ui/common/scope.dart';
@@ -128,6 +129,9 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         push(context, QuarterReviewPage(context.today.year == 2027 ? context.today.addDays(-20).quarter : 4));
       case 'weightClose':
         openGoal(context, 'weight');
+      case 'challengeAsk' || 'challengeKept' || 'challengeMissed' || 'challengeOpen'
+          when context.data.challenges.any((c) => c.id == goal):
+        push(context, ChallengePage(goal));
       case 'waterMissing':
         openForm(context, const WaterForm());
       case 'raceMissing':
@@ -188,6 +192,7 @@ class MoreScreen extends StatelessWidget {
             children: [
               for (final (icon, title, page) in [
                 (Icons.calendar_month_outlined, l.timeline, const TimelinePage()),
+                (Icons.local_fire_department_outlined, l.challenges, const ChallengesPage()),
                 (Icons.military_tech_outlined, l.achievements, const AchievementsPage()),
                 (Icons.bar_chart, l.charts, const ChartsPage()),
                 (Icons.emoji_events_outlined, l.balance, const BalancePage()),

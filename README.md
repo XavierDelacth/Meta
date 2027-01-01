@@ -21,6 +21,7 @@ Funciona sem conta e sem internet. Tudo o que registas fica no telemóvel.
 - **Guarda um diário livre.** Ginásio, dança, inglês, corridas e o que mais quiseres. Um dia vazio não tira pontos.
 - **Conta a água.** Regista os litros de cada dia; se te esqueceres, a app avisa às 20h30.
 - **Desenha a evolução.** Gráficos do peso, dos dias de ginásio, do tempo de cardio e dos exercícios mais feitos.
+- **Lança desafios.** Escolhe algo para cumprir durante uns dias ou até uma data; a app pergunta às 21h e no fim diz-te se conseguiste.
 - **Guarda conquistas.** Uma secção com foto, dia e história para o que conseguiste fora das metas.
 - **Junta provas.** Podes guardar fotos de eventos, corridas, cadeiras feitas e certificados.
 - **Adapta-se a ti.** Português ou inglês, cinco cores, modo claro e escuro, e pesos editáveis.
