@@ -12,7 +12,10 @@ enum EnglishLevel { a0, a1, a2, b1, b2 }
 
 enum InterviewStatus { pending, accepted, rejected }
 
-enum ReminderKind { datedGoal, book, grade, report, quarter, weight, race, interview, backup }
+enum ReminderKind { datedGoal, book, grade, report, quarter, weight, race, interview, backup, water }
+
+/// The most water one day can hold, so a slip of the finger is caught.
+const maxWaterMl = 20000;
 
 typedef Json = Map<String, Object?>;
 
@@ -628,6 +631,7 @@ class AppData {
     this.interviews = const [],
     this.races = const [],
     this.achievements = const [],
+    this.water = const {},
     this.percents = const {},
     this.books = const {},
     this.completions = const {},
@@ -663,6 +667,7 @@ class AppData {
         races: _list(j['races'], Race.fromJson),
         // Came later, so older data does not have it.
         achievements: _list(j['achievements'] ?? const [], Achievement.fromJson),
+        water: {for (final e in _map(j['water'] ?? const {}, (v) => v as int).entries) _day(e.key)!: e.value},
         percents: _map(j['percents'], (v) => v as int),
         books: _map(j['books'], (v) => BookProgress.fromJson(_obj(v))),
         completions: _map(j['completions'], (v) => Completion.fromJson(_obj(v))),
@@ -696,6 +701,9 @@ class AppData {
   final List<Interview> interviews;
   final List<Race> races;
   final List<Achievement> achievements;
+
+  /// Millilitres drunk on each day. A day without a record is absent.
+  final Map<Day, int> water;
   final Map<String, int> percents;
   final Map<String, BookProgress> books;
   final Map<String, Completion> completions;
@@ -729,6 +737,7 @@ class AppData {
     List<Interview>? interviews,
     List<Race>? races,
     List<Achievement>? achievements,
+    Map<Day, int>? water,
     Map<String, int>? percents,
     Map<String, BookProgress>? books,
     Map<String, Completion>? completions,
@@ -750,6 +759,7 @@ class AppData {
         interviews: interviews ?? this.interviews,
         races: races ?? this.races,
         achievements: achievements ?? this.achievements,
+        water: water ?? this.water,
         percents: percents ?? this.percents,
         books: books ?? this.books,
         completions: completions ?? this.completions,
@@ -780,6 +790,7 @@ class AppData {
         'interviews': [for (final i in interviews) i.toJson()],
         'races': [for (final r in races) r.toJson()],
         'achievements': [for (final a in achievements) a.toJson()],
+        'water': {for (final e in water.entries) e.key.iso: e.value},
         'percents': percents,
         'books': {for (final e in books.entries) e.key: e.value.toJson()},
         'completions': {for (final e in completions.entries) e.key: e.value.toJson()},

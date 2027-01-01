@@ -5,7 +5,7 @@ import 'progress.dart';
 enum ReminderText {
   monthBefore, halfMonthBefore, today, bookSoon, bookStarts, bookEnding, askGrade, report,
   quarterReview, weightClose, raceMissing, interviewTomorrow, interviewToday, interviewAnswer,
-  backup,
+  backup, waterMissing,
 }
 
 class Reminder {
@@ -22,6 +22,10 @@ class Reminder {
 
 /// Android phones refuse more than about 500 pending alarms per app.
 const maxReminders = 450;
+
+/// Renewed at every opening and every record, so there is no need for the
+/// whole year, which would not fit with the others.
+const waterDaysAhead = 60;
 const _yearStart = Day(2027, 1, 1);
 const _yearEnd = Day(2027, 12, 31);
 
@@ -121,8 +125,24 @@ List<Reminder> buildReminders(AppData d, DateTime now) {
     add(day, ReminderKind.backup, ReminderText.backup, evening: true);
   }
 
-  out.sort((a, b) => a.at.compareTo(b.at));
-  return out.take(maxReminders).toList();
+  int byTime(Reminder a, Reminder b) => a.at.compareTo(b.at);
+  out.sort(byTime);
+  final kept = out.take(maxReminders).toList();
+  return (kept..addAll(_water(d, now).take(maxReminders - kept.length)))..sort(byTime);
+}
+
+/// 20:30 of each coming day with no water recorded.
+Iterable<Reminder> _water(AppData d, DateTime now) sync* {
+  if (d.settings.disabledReminders.contains(ReminderKind.water)) return;
+  final today = Day.fromDateTime(now);
+  final first = today.isBefore(_yearStart) ? _yearStart : today;
+  for (var i = 0; i < waterDaysAhead; i++) {
+    final day = first.addDays(i);
+    if (day.isAfter(_yearEnd)) return;
+    final at = day.at(20, 30);
+    if (d.water.containsKey(day) || !at.isAfter(now)) continue;
+    yield Reminder(at: at, kind: ReminderKind.water, text: ReminderText.waterMissing);
+  }
 }
 
 /// Whether every question of a quarter has been answered.

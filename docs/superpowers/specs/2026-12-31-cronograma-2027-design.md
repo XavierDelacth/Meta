@@ -83,6 +83,7 @@ Pontos = peso × progresso (0 a 100%). O total do ano é a soma dos pontos.
 - **Hoje fui ao ginásio:** regista o dia e pergunta logo **"Fizeste cardio?"** (sim ou não). Podem escolher-se um ou mais grupos treinados (perna, peito, tríceps, bíceps, ombro, costas, abdómen) e os minutos de cardio (10, 20, 30, 40, 45, 1 h ou outro tempo). Dias passados podem ser marcados.
 - Calendário do mês com três estados: ginásio com cardio, ginásio sem cardio, sem ginásio. Mostra os totais de dias de ginásio e de cardio.
 - **Gráficos (ecrã próprio):** minutos de cardio por mês, exercícios mais feitos no ano, gráfico do peso real contra o plano de 4 kg por mês, e gráfico mensal dos dias de ginásio e de cardio. Um resumo curto indica quilos perdidos ou ganhos no mês, total perdido e diferença para o plano.
+- **Água:** litros bebidos por dia, com botões de +250 ml, +500 ml e +1 L ou o valor escrito. Mostra os últimos 7 dias; tocar num dia abre-o para preencher ou corrigir. Não dá pontos e não adia o lembrete do relatório.
 - Ginásio e cardio não dão pontos: os 17% medem os quilos perdidos. **[proposta]**
 - Progresso = kg perdidos na última pesagem ÷ 40, entre 0 e 100%. **[proposta]**
 - Marcos: 4 kg por mês, de janeiro a outubro. Os marcos orientam, não dão pontos à parte.
@@ -181,6 +182,7 @@ Locais: agendadas no telemóvel, sem internet.
 | Corrida do mês | Dia 15, se não houver prova registada ou agendada |
 | Entrevistas | 1 dia antes, no dia, e 15 dias depois se continuar pendente |
 | Cópia de segurança | Todos os domingos |
+| Água | Todos os dias às 20h30 (hora fixa), se não houver registo nesse dia. Marcado para os 60 dias seguintes e renovado sempre que se abre a app |
 
 - Registar algo adia o lembrete do relatório para 3 dias depois.
 - Mudar ou apagar uma data atualiza os avisos. Datas já passadas não geram avisos.

@@ -14,6 +14,7 @@ import '../common/widgets.dart';
 import '../diary/diary_forms.dart';
 import '../goals/goal_page.dart';
 import 'charts_page.dart';
+import 'water.dart';
 import 'weight_forms.dart';
 
 class HealthPage extends StatefulWidget {
@@ -69,6 +70,10 @@ class _HealthPageState extends State<HealthPage> {
             ),
           ],
         ),
+        if (today.year >= 2027) ...[
+          SectionTitle(l.water),
+          const WaterPanel(),
+        ],
         SectionTitle(l.gymLegend),
         MonthCalendar(
           onMonth: (m) => setState(() => _month = m),

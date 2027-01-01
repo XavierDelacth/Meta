@@ -80,6 +80,7 @@ class _NotificationsPageState extends State<NotificationsPage> with WidgetsBindi
       ReminderKind.race: l.kRace,
       ReminderKind.interview: l.kInterview,
       ReminderKind.backup: l.kBackup,
+      ReminderKind.water: l.kWater,
     };
     return Scaffold(
       appBar: AppBar(title: Text(l.notifications)),

@@ -4,6 +4,7 @@ import 'l10n/app_localizations.dart';
 import 'state/app_store.dart';
 import 'ui/achievements/achievements_page.dart';
 import 'ui/balance/balance_page.dart';
+import 'ui/common/forms.dart';
 import 'ui/common/navigation.dart';
 import 'ui/common/scope.dart';
 import 'ui/common/themes.dart';
@@ -11,6 +12,7 @@ import 'ui/common/widgets.dart';
 import 'ui/diary/diary_screen.dart';
 import 'ui/goals/goals_screen.dart';
 import 'ui/health/charts_page.dart';
+import 'ui/health/water.dart';
 import 'ui/home/home_screen.dart';
 import 'ui/quarter/quarter_review_page.dart';
 import 'ui/settings/settings_page.dart';
@@ -126,6 +128,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         push(context, QuarterReviewPage(context.today.year == 2027 ? context.today.addDays(-20).quarter : 4));
       case 'weightClose':
         openGoal(context, 'weight');
+      case 'waterMissing':
+        openForm(context, const WaterForm());
       case 'raceMissing':
         openGoal(context, 'monthly_race');
       case 'interviewTomorrow' || 'interviewToday' || 'interviewAnswer':

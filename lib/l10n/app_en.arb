@@ -384,5 +384,14 @@
   "nIvAnswerBody": "Update the interview status.",
   "nBackupTitle": "Save a copy of your year",
   "nBackupBody": "Export it in Settings.",
+  "water": "Water",
+  "waterNone": "No water recorded today yet.",
+  "waterType": "Enter the litres",
+  "waterLitres": "Litres of water",
+  "waterError": "Enter the litres, for example 1.5. The most is 20.",
+  "kWater": "Water, at 20:30",
+  "nWaterTitle": "How much water did you drink today?",
+  "nWaterBody": "Record today's litres.",
+  "litres": "{n} L",
   "channelName": "Reminders"
 }

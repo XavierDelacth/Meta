@@ -1361,5 +1361,34 @@ class L10nPt extends L10n {
   String get nBackupBody => 'Exporta-a nas Definições.';
 
   @override
+  String get water => 'Água';
+
+  @override
+  String get waterNone => 'Ainda não registaste água hoje.';
+
+  @override
+  String get waterType => 'Escrever os litros';
+
+  @override
+  String get waterLitres => 'Litros de água';
+
+  @override
+  String get waterError => 'Escreve os litros, por exemplo 1,5. O máximo é 20.';
+
+  @override
+  String get kWater => 'Água, às 20:30';
+
+  @override
+  String get nWaterTitle => 'Quanta água bebeste hoje?';
+
+  @override
+  String get nWaterBody => 'Regista os litros do dia.';
+
+  @override
+  String litres(String n) {
+    return '$n L';
+  }
+
+  @override
   String get channelName => 'Lembretes';
 }

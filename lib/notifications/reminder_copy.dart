@@ -38,6 +38,7 @@ String goalTitle(Goal g, String language) =>
     ReminderText.interviewToday => (title: l.nIvTodayTitle(name), body: l.nIvTodayBody),
     ReminderText.interviewAnswer => (title: l.nIvAnswerTitle(name), body: l.nIvAnswerBody),
     ReminderText.backup => (title: l.nBackupTitle, body: l.nBackupBody),
+    ReminderText.waterMissing => (title: l.nWaterTitle, body: l.nWaterBody),
   };
 }
 

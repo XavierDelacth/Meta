@@ -232,6 +232,18 @@ class AppStore extends ChangeNotifier {
   void deleteWeighIn(String id) =>
       _record(_data.copyWith(weighIns: [..._data.weighIns]..removeWhere((x) => x.id == id)));
 
+  /// The day's whole amount; 0 clears it. Not activity: a daily glass of water
+  /// must not silence the report reminder.
+  void setWater(Day day, int ml) {
+    _open();
+    _past(day);
+    _check(day.year == 2027, 'year');
+    _check(ml >= 0 && ml <= maxWaterMl, 'ml');
+    final water = {..._data.water};
+    ml == 0 ? water.remove(day) : water[day] = ml;
+    _set(_data.copyWith(water: water));
+  }
+
   // Diary
 
   void saveDiary(DiaryEntry e) {

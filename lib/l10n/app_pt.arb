@@ -833,5 +833,15 @@
   "nIvAnswerBody": "Atualiza o estado da entrevista.",
   "nBackupTitle": "Guarda uma cópia do teu ano",
   "nBackupBody": "Exporta-a nas Definições.",
+  "water": "Água",
+  "waterNone": "Ainda não registaste água hoje.",
+  "waterType": "Escrever os litros",
+  "waterLitres": "Litros de água",
+  "waterError": "Escreve os litros, por exemplo 1,5. O máximo é 20.",
+  "kWater": "Água, às 20:30",
+  "nWaterTitle": "Quanta água bebeste hoje?",
+  "nWaterBody": "Regista os litros do dia.",
+  "litres": "{n} L",
+  "@litres": {"placeholders": {"n": {"type": "String"}}},
   "channelName": "Lembretes"
 }

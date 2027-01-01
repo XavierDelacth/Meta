@@ -2398,6 +2398,60 @@ abstract class L10n {
   /// **'Exporta-a nas Definições.'**
   String get nBackupBody;
 
+  /// No description provided for @water.
+  ///
+  /// In pt, this message translates to:
+  /// **'Água'**
+  String get water;
+
+  /// No description provided for @waterNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ainda não registaste água hoje.'**
+  String get waterNone;
+
+  /// No description provided for @waterType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escrever os litros'**
+  String get waterType;
+
+  /// No description provided for @waterLitres.
+  ///
+  /// In pt, this message translates to:
+  /// **'Litros de água'**
+  String get waterLitres;
+
+  /// No description provided for @waterError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escreve os litros, por exemplo 1,5. O máximo é 20.'**
+  String get waterError;
+
+  /// No description provided for @kWater.
+  ///
+  /// In pt, this message translates to:
+  /// **'Água, às 20:30'**
+  String get kWater;
+
+  /// No description provided for @nWaterTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quanta água bebeste hoje?'**
+  String get nWaterTitle;
+
+  /// No description provided for @nWaterBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Regista os litros do dia.'**
+  String get nWaterBody;
+
+  /// No description provided for @litres.
+  ///
+  /// In pt, this message translates to:
+  /// **'{n} L'**
+  String litres(String n);
+
   /// No description provided for @channelName.
   ///
   /// In pt, this message translates to:

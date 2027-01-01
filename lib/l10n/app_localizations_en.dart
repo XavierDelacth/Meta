@@ -1361,5 +1361,34 @@ class L10nEn extends L10n {
   String get nBackupBody => 'Export it in Settings.';
 
   @override
+  String get water => 'Water';
+
+  @override
+  String get waterNone => 'No water recorded today yet.';
+
+  @override
+  String get waterType => 'Enter the litres';
+
+  @override
+  String get waterLitres => 'Litres of water';
+
+  @override
+  String get waterError => 'Enter the litres, for example 1.5. The most is 20.';
+
+  @override
+  String get kWater => 'Water, at 20:30';
+
+  @override
+  String get nWaterTitle => 'How much water did you drink today?';
+
+  @override
+  String get nWaterBody => 'Record today\'s litres.';
+
+  @override
+  String litres(String n) {
+    return '$n L';
+  }
+
+  @override
   String get channelName => 'Reminders';
 }
